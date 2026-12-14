@@ -1,0 +1,319 @@
+package com.salatreminder.app
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.app.AlarmManager
+import android.app.NotificationManager
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.os.PowerManager
+import android.provider.Settings
+import android.view.ViewGroup
+import android.webkit.GeolocationPermissions
+import android.webkit.JavascriptInterface
+import android.webkit.RenderProcessGoneDetail
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import androidx.activity.OnBackPressedCallback
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
+import org.json.JSONObject
+
+class MainActivity : AppCompatActivity() {
+    private var webView: WebView? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        requestAppPermissions()
+        initWebView()
+        UpdateManager.checkForUpdates(this, true) { resultJson ->
+            webView?.evaluateJavascript(
+                "window.onAndroidUpdateResult && window.onAndroidUpdateResult(" + JSONObject.quote(resultJson) + ", true);",
+                null
+            )
+        }
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                val wv = webView
+                if (wv != null && wv.canGoBack()) {
+                    wv.goBack()
+                } else {
+                    finish()
+                }
+            }
+        })
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private fun initWebView() {
+        val wv = WebView(this)
+        webView = wv
+        setContentView(wv)
+
+        wv.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+            databaseEnabled = true
+            setGeolocationEnabled(true)
+            cacheMode = WebSettings.LOAD_DEFAULT
+            mediaPlaybackRequiresUserGesture = false
+        }
+
+        wv.webChromeClient = object : WebChromeClient() {
+            override fun onGeolocationPermissionsShowPrompt(
+                origin: String?,
+                callback: GeolocationPermissions.Callback?
+            ) {
+                callback?.invoke(origin, true, false)
+            }
+        }
+
+        wv.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
+                val url = request?.url?.toString() ?: return false
+                if (url.startsWith("http://") || url.startsWith("https://")) {
+                    try {
+                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                    } catch (_: Exception) {
+                    }
+                    return true
+                }
+                return false
+            }
+
+            override fun onRenderProcessGone(view: WebView?, detail: RenderProcessGoneDetail?): Boolean {
+                if (view != null) {
+                    (view.parent as? ViewGroup)?.removeView(view)
+                    view.destroy()
+                }
+                webView = null
+                initWebView()
+                return true
+            }
+        }
+
+        wv.addJavascriptInterface(AlarmBridge(), "AndroidAlarmBridge")
+        wv.loadUrl("file:///android_asset/index.html")
+    }
+
+    override fun onResume() {
+        super.onResume()
+        webView?.evaluateJavascript(
+            "window.refreshAndroidStabilityBanner && window.refreshAndroidStabilityBanner();",
+            null
+        )
+    }
+
+    override fun onDestroy() {
+        webView?.let { wv ->
+            (wv.parent as? ViewGroup)?.removeView(wv)
+            wv.destroy()
+        }
+        webView = null
+        super.onDestroy()
+    }
+
+    private fun requestAppPermissions() {
+        val needed = mutableListOf<String>()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            needed.add(Manifest.permission.POST_NOTIFICATIONS)
+        }
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            needed.add(Manifest.permission.ACCESS_FINE_LOCATION)
+            needed.add(Manifest.permission.ACCESS_COARSE_LOCATION)
+        }
+        if (needed.isNotEmpty()) {
+            ActivityCompat.requestPermissions(this, needed.toTypedArray(), 101)
+        }
+    }
+
+    inner class AlarmBridge {
+        @JavascriptInterface
+        fun syncSchedule(json: String) {
+            AlarmScheduler.saveAndScheduleAll(this@MainActivity, json)
+        }
+
+        @JavascriptInterface
+        fun testPreJamatAlarm(
+            prayerName: String,
+            jamatTime: String,
+            durationMins: Int,
+            minsLeft: Int,
+            lang: String,
+            alertMode: String
+        ) {
+            testPreJamatAlarm(prayerName, jamatTime, durationMins, minsLeft, lang, alertMode, "alarm")
+        }
+
+        @JavascriptInterface
+        fun testPreJamatAlarm(
+            prayerName: String,
+            jamatTime: String,
+            durationMins: Int,
+            minsLeft: Int,
+            lang: String,
+            alertMode: String,
+            chimeStyle: String
+        ) {
+            val svcIntent = Intent(this@MainActivity, PreJamatAlarmService::class.java).apply {
+                action = PreJamatAlarmService.ACTION_START_ALARM
+                putExtra("prayerName", prayerName)
+                putExtra("jamatTime", jamatTime)
+                putExtra("preDuration", durationMins)
+                putExtra("minsLeft", minsLeft)
+                putExtra("lang", lang)
+                putExtra("alertMode", alertMode)
+                putExtra("chimeStyle", chimeStyle)
+            }
+            ContextCompat.startForegroundService(this@MainActivity, svcIntent)
+        }
+
+        @JavascriptInterface
+        fun getAppVersion(): String {
+            return UpdateManager.getInstalledVersion(this@MainActivity)
+        }
+
+        @JavascriptInterface
+        fun checkForUpdates() {
+            UpdateManager.checkForUpdates(this@MainActivity, false) { resultJson ->
+                webView?.evaluateJavascript(
+                    "window.onAndroidUpdateResult && window.onAndroidUpdateResult(" + JSONObject.quote(resultJson) + ", false);",
+                    null
+                )
+            }
+        }
+
+        @JavascriptInterface
+        fun downloadAndInstallUpdate(apkUrl: String, versionName: String) {
+            runOnUiThread {
+                UpdateManager.downloadAndInstall(this@MainActivity, apkUrl, versionName)
+            }
+        }
+
+        @JavascriptInterface
+        fun getStabilityStatus(): String {
+            val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
+            val batteryIgnored = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                pm.isIgnoringBatteryOptimizations(packageName)
+            } else {
+                true
+            }
+            val am = getSystemService(Context.ALARM_SERVICE) as AlarmManager
+            val exactAlarmAllowed = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                am.canScheduleExactAlarms()
+            } else {
+                true
+            }
+            val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            val fullScreenAllowed = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                nm.canUseFullScreenIntent()
+            } else {
+                true
+            }
+            val notificationsEnabled = NotificationManagerCompat.from(this@MainActivity).areNotificationsEnabled()
+
+            return JSONObject().apply {
+                put("batteryIgnored", batteryIgnored)
+                put("exactAlarmAllowed", exactAlarmAllowed)
+                put("fullScreenAllowed", fullScreenAllowed)
+                put("notificationsEnabled", notificationsEnabled)
+                put("sdkInt", Build.VERSION.SDK_INT)
+            }.toString()
+        }
+
+        @JavascriptInterface
+        fun requestIgnoreBatteryOptimizations() {
+            runOnUiThread {
+                try {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                        val intent = Intent(
+                            Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                            Uri.parse("package:$packageName")
+                        )
+                        startActivity(intent)
+                    }
+                } catch (_: Exception) {
+                    try {
+                        startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+                    } catch (_: Exception) {
+                    }
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun requestExactAlarmPermission() {
+            runOnUiThread {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    try {
+                        val intent = Intent(
+                            Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                            Uri.parse("package:$packageName")
+                        )
+                        startActivity(intent)
+                    } catch (_: Exception) {
+                        openAppDetailsSettings()
+                    }
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun requestFullScreenIntentPermission() {
+            runOnUiThread {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                    try {
+                        val intent = Intent(
+                            Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,
+                            Uri.parse("package:$packageName")
+                        )
+                        startActivity(intent)
+                    } catch (_: Exception) {
+                        openNotificationSettings()
+                    }
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun openNotificationSettings() {
+            runOnUiThread {
+                try {
+                    val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                        putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+                    }
+                    startActivity(intent)
+                } catch (_: Exception) {
+                    openAppDetailsSettings()
+                }
+            }
+        }
+
+        private fun openAppDetailsSettings() {
+            try {
+                val intent = Intent(
+                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.parse("package:$packageName")
+                )
+                startActivity(intent)
+            } catch (_: Exception) {
+            }
+        }
+    }
+}
