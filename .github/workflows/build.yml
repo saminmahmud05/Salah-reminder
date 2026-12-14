@@ -42,14 +42,16 @@ jobs:
           gradle-version: '8.7'
 
       - name: Decode Release Keystore
-        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > app/release.keystore
+        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | tr -d '[:space:]' | base64 -d > app/release.keystore
 
       - name: Build Release APK
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: gradle assembleRelease --no-daemon
+        run: |
+          export KEY_ALIAS="$(keytool -list -v -keystore app/release.keystore -storepass "$KEYSTORE_PASSWORD" | grep -m1 "Alias name:" | sed 's/Alias name: *//' | tr -d '\r\n')"
+          echo "Using alias: $KEY_ALIAS"
+          gradle assembleRelease --no-daemon
 
       - name: Rename APK to Salah Reminder
         run: cp app/build/outputs/apk/release/app-release.apk "Salah-Reminder-v1.0.${{ github.run_number }}.apk"
