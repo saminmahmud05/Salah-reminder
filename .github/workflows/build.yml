@@ -19,6 +19,8 @@ jobs:
           if [ -f "salat_reminder_android.zip" ]; then
             unzip -o salat_reminder_android.zip -d _tmp_unpack
             rm -rf _tmp_unpack/salat_reminder_android/.github
+            rm -f _tmp_unpack/salat_reminder_android/app/build.gradle.kts
+            rm -f _tmp_unpack/salat_reminder_android/app/salah-debug.keystore
             cp -rf _tmp_unpack/salat_reminder_android/. .
             rm -rf _tmp_unpack salat_reminder_android.zip
             git config user.name "github-actions[bot]"
@@ -39,11 +41,18 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon
+      - name: Decode Release Keystore
+        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > app/release.keystore
+
+      - name: Build Release APK
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: gradle assembleRelease --no-daemon
 
       - name: Rename APK to Salah Reminder
-        run: cp app/build/outputs/apk/debug/app-debug.apk "Salah-Reminder-v1.0.${{ github.run_number }}.apk"
+        run: cp app/build/outputs/apk/release/app-release.apk "Salah-Reminder-v1.0.${{ github.run_number }}.apk"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
