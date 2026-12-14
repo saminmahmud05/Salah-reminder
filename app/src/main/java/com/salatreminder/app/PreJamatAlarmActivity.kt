@@ -78,7 +78,7 @@ class PreJamatAlarmActivity : AppCompatActivity() {
         }
 
         val msgCard = TextView(this).apply {
-            text = if (lang == "bn") "নামাজের জন্য প্রস্তুতি নিন,\nওজু করে আসুন" else "Prepare for Salah,\nperform Wudu"
+            text = if (lang == "bn") "সালাহর জন্য প্রস্তুতি নিন,\nওজু করে নিন" else "Prepare for Salah,\nperform Wudu"
             textSize = 24f
             setTypeface(null, Typeface.BOLD)
             setTextColor(Color.WHITE)

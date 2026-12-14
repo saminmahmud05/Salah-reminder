@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.media.RingtoneManager
 import android.os.Build
+import android.os.PowerManager
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 
@@ -24,6 +25,11 @@ class SalatAlarmReceiver : BroadcastReceiver() {
         val chimeStyle = intent.getStringExtra("chimeStyle") ?: "alarm"
 
         if (type == "pre") {
+            try {
+                val pm = context.getSystemService(Context.POWER_SERVICE) as PowerManager
+                val wl = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "SalatReminder:ReceiverWake")
+                wl.acquire(15_000L)
+            } catch (_: Exception) {}
             val svcIntent = Intent(context, PreJamatAlarmService::class.java).apply {
                 action = PreJamatAlarmService.ACTION_START_ALARM
                 putExtra("prayerName", prayerName)
@@ -36,8 +42,8 @@ class SalatAlarmReceiver : BroadcastReceiver() {
             }
             ContextCompat.startForegroundService(context, svcIntent)
         } else {
-            val title = if (lang == "bn") "আপনি কি $prayerName সালাত আদায় করেছেন?" else "Did you pray $prayerName?"
-            val body = if (lang == "bn") "জামাতের $postDelay মিনিট পার হয়েছে। ট্যাপ করে হিসাব পূরণ করুন।" else "$postDelay minutes passed since Jamaat ($jamatTime). Tap to log your Salah."
+            val title = if (lang == "bn") "আপনি কি $prayerName সালাহ আদায় করেছেন?" else "Did you pray $prayerName?"
+            val body = if (lang == "bn") "জামাতের $postDelay মিনিট পার হয়েছে। ট্যাপ করে আজকের হিসাব পূরণ করুন।" else "$postDelay minutes passed since Jamaat ($jamatTime). Tap to log your Salah."
             showPostNotification(context, title, body, alertMode, (prayerName + type).hashCode())
         }
 

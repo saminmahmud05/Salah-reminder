@@ -1,4 +1,4 @@
-# Salah Reminder & Tracker (Android APK via GitHub Actions)
+# Salat & Jamat Reminder (Android APK via GitHub Actions)
 
 ## How to build your `.apk` without Android Studio
 1. Create a free repository on [GitHub](https://github.com/new).

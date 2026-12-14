@@ -49,8 +49,10 @@ object AlarmScheduler {
                 val jamatHour = parts[0].toIntOrNull() ?: continue
                 val jamatMin = parts[1].toIntOrNull() ?: continue
 
-                for (slot in 1..19) {
-                    cancelAlarm(context, alarmManager, (i * 20) + slot)
+                cancelAlarm(context, alarmManager, (i * 20) + 1, "com.salatreminder.app.ALARM_${id}_pre")
+                cancelAlarm(context, alarmManager, (i * 20) + 19, "com.salatreminder.app.ALARM_${id}_post")
+                for (slot in 2..18) {
+                    cancelAlarm(context, alarmManager, (i * 20) + slot, null)
                 }
 
                 val waqtPreEnabled = preEnabled && p.optBoolean("preEnabled", true)
@@ -79,8 +81,10 @@ object AlarmScheduler {
         }
     }
 
-    private fun cancelAlarm(context: Context, alarmManager: AlarmManager, requestCode: Int) {
-        val intent = Intent(context, SalatAlarmReceiver::class.java)
+    private fun cancelAlarm(context: Context, alarmManager: AlarmManager, requestCode: Int, action: String?) {
+        val intent = Intent(context, SalatAlarmReceiver::class.java).apply {
+            if (action != null) this.action = action
+        }
         val pi = PendingIntent.getBroadcast(
             context, requestCode, intent,
             PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
@@ -115,12 +119,13 @@ object AlarmScheduler {
             set(Calendar.SECOND, 0)
             set(Calendar.MILLISECOND, 0)
             add(Calendar.MINUTE, offsetMinutes)
-            if (timeInMillis <= System.currentTimeMillis()) {
+            if (timeInMillis <= System.currentTimeMillis() + 5_000L) {
                 add(Calendar.DAY_OF_YEAR, 1)
             }
         }
 
         val intent = Intent(context, SalatAlarmReceiver::class.java).apply {
+            action = "com.salatreminder.app.ALARM_${prayerId}_${type}"
             putExtra("prayerId", prayerId)
             putExtra("prayerName", prayerName)
             putExtra("jamatTime", jamatTime)
@@ -140,25 +145,39 @@ object AlarmScheduler {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
+        val canExact = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            alarmManager.canScheduleExactAlarms()
+        } else {
+            true
+        }
+
         try {
             if (type == "pre") {
-                val showIntent = PendingIntent.getActivity(
-                    context,
-                    requestCode + 500,
-                    Intent(context, MainActivity::class.java),
-                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-                )
-                alarmManager.setAlarmClock(
-                    AlarmManager.AlarmClockInfo(cal.timeInMillis, showIntent),
-                    pendingIntent
-                )
-            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms()) {
-                alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, cal.timeInMillis, pendingIntent)
-            } else {
+                if (canExact) {
+                    val showIntent = PendingIntent.getActivity(
+                        context,
+                        requestCode + 500,
+                        Intent(context, MainActivity::class.java),
+                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                    )
+                    alarmManager.setAlarmClock(
+                        AlarmManager.AlarmClockInfo(cal.timeInMillis, showIntent),
+                        pendingIntent
+                    )
+                } else {
+                    alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, cal.timeInMillis, pendingIntent)
+                }
+            } else if (canExact) {
                 alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, cal.timeInMillis, pendingIntent)
+            } else {
+                alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, cal.timeInMillis, pendingIntent)
             }
         } catch (_: SecurityException) {
-            alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, cal.timeInMillis, pendingIntent)
+            try {
+                alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, cal.timeInMillis, pendingIntent)
+            } catch (_: SecurityException) {
+                alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, cal.timeInMillis, pendingIntent)
+            }
         }
     }
 }

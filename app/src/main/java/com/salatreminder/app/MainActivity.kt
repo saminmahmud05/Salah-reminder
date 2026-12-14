@@ -30,6 +30,7 @@ import org.json.JSONObject
 
 class MainActivity : AppCompatActivity() {
     private var webView: WebView? = null
+    private var pendingUpdateResultJson: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,6 +38,7 @@ class MainActivity : AppCompatActivity() {
         requestAppPermissions()
         initWebView()
         UpdateManager.checkForUpdates(this, true) { resultJson ->
+            pendingUpdateResultJson = resultJson
             webView?.evaluateJavascript(
                 "window.onAndroidUpdateResult && window.onAndroidUpdateResult(" + JSONObject.quote(resultJson) + ", true);",
                 null
@@ -80,6 +82,16 @@ class MainActivity : AppCompatActivity() {
         }
 
         wv.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView?, url: String?) {
+                super.onPageFinished(view, url)
+                val cached = pendingUpdateResultJson
+                if (cached != null) {
+                    view?.evaluateJavascript(
+                        "window.onAndroidUpdateResult && window.onAndroidUpdateResult(" + JSONObject.quote(cached) + ", true);",
+                        null
+                    )
+                }
+            }
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                 val url = request?.url?.toString() ?: return false
                 if (url.startsWith("http://") || url.startsWith("https://")) {
@@ -109,6 +121,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        AlarmScheduler.rescheduleFromPrefs(this)
         webView?.evaluateJavascript(
             "window.refreshAndroidStabilityBanner && window.refreshAndroidStabilityBanner();",
             null
@@ -182,6 +195,11 @@ class MainActivity : AppCompatActivity() {
                 putExtra("chimeStyle", chimeStyle)
             }
             ContextCompat.startForegroundService(this@MainActivity, svcIntent)
+        }
+
+        @JavascriptInterface
+        fun getPendingUpdateResult(): String? {
+            return pendingUpdateResultJson
         }
 
         @JavascriptInterface

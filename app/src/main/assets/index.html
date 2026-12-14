@@ -7,10 +7,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Salah Reminder and Tracker</title>
-  <link rel="stylesheet" href="tailwind-offline.css" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="lucide-offline.js"></script>
   <style>
     body {
       font-family: 'Inter', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -24,6 +22,31 @@
     }
     .pulse-alert {
       animation: pulseRing 1.8s infinite;
+    }
+    @keyframes pointerBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .pointer-bounce {
+      animation: pointerBounce 1s ease-in-out infinite;
+    }
+    html, body {
+      overscroll-behavior-x: none;
+      touch-action: pan-y;
+    }
+    @keyframes tabSlideFromRight {
+      0% { opacity: 0.35; transform: translateX(48px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes tabSlideFromLeft {
+      0% { opacity: 0.35; transform: translateX(-48px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .tab-slide-right {
+      animation: tabSlideFromRight 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tab-slide-left {
+      animation: tabSlideFromLeft 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .tab-btn.active {
       color: #065f46;
@@ -610,13 +633,20 @@
 
       <div id="todayPrayerList" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden divide-y divide-slate-100"></div>
 
-      <!-- Lower Section: Masjid Jamaat Times (With Edit Masjid Times button) -->
-      <div class="flex items-center justify-between">
-        <h2 id="lblTodayJamatTitle" class="text-sm font-bold text-slate-800">Masjid Jamaat Times</h2>
-        <button id="goToTimesBtn" type="button" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800 flex items-center gap-1">
-          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-          <span id="lblEditMasjidTimes">Edit Masjid Times</span>
-        </button>
+      <!-- Lower Section: Masjid Jamaat Times (With Edit Jamaat Times button) -->
+      <div class="flex items-end justify-between">
+        <h2 id="lblTodayJamatTitle" class="text-sm font-bold text-slate-800 pb-0.5">Masjid Jamaat Times</h2>
+        <div class="flex flex-col items-end">
+          <span id="editMasjidTriangle" class="hidden pointer-bounce mr-10 mb-0.5" aria-hidden="true">
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="none">
+              <path d="M8 11L0.5 0.5H15.5L8 11Z" fill="#f97316"/>
+            </svg>
+          </span>
+          <button id="goToTimesBtn" type="button" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800 flex items-center gap-1">
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+            <span id="lblEditMasjidTimes">Edit Jamaat Times</span>
+          </button>
+        </div>
       </div>
 
       <div id="todayJamatList" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden divide-y divide-slate-100"></div>
@@ -967,6 +997,19 @@
           </div>
         </div>
 
+        <!-- Font Size -->
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+          <div>
+            <span id="lblSetFontSize" class="text-xs font-semibold text-slate-800 block">Font Size</span>
+            <span id="lblSetFontSizeSub" class="text-[11px] text-slate-500">Adjust app text size</span>
+          </div>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+            <button type="button" data-font-size="sm" class="font-size-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Small</button>
+            <button type="button" data-font-size="md" class="font-size-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Medium</button>
+            <button type="button" data-font-size="lg" class="font-size-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Large</button>
+          </div>
+        </div>
+
         <!-- App Theme (White/Cream & Dark Shades) -->
         <div class="pt-3 border-t border-slate-100 space-y-2.5">
           <div>
@@ -1268,7 +1311,6 @@
 
   <div id="welcomeSetupModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl border border-slate-100">
-      <!-- Step 1: Language Selection -->
       <div id="welcomeStep1">
         <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
           <i data-lucide="languages" class="w-6 h-6"></i>
@@ -1287,24 +1329,6 @@
             <span class="text-[11px] font-medium text-slate-600">বাংলায় চালিয়ে যান</span>
           </button>
         </div>
-      </div>
-
-      <!-- Step 2: Masjid Jamaat Times Notice -->
-      <div id="welcomeStep2" class="hidden">
-        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
-          <i data-lucide="clock-3" class="w-6 h-6"></i>
-        </div>
-        <h2 id="lblWelcomeTitle" class="text-lg font-bold text-slate-900 text-center mt-3.5">Set Your Local Masjid Jamaat Times</h2>
-        <p id="lblWelcomeDesc" class="text-xs text-slate-600 text-center mt-2 leading-relaxed">
-          The default Jamaat times shown in this app are sample times and may not match your local masjid. Please update the Jamaat times according to your nearby masjid so your reminders are accurate.
-        </p>
-        <button id="welcomeProceedBtn" type="button" class="mt-6 w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition flex items-center justify-center gap-2 shadow-sm">
-          <span id="lblWelcomeProceed">Proceed</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </button>
-        <button id="welcomeBackLangBtn" type="button" class="mt-2.5 w-full py-1.5 text-xs font-semibold text-slate-500 hover:text-slate-700 transition">
-          ← Change Language / ভাষা পরিবর্তন
-        </button>
       </div>
     </div>
   </div>
@@ -1384,16 +1408,16 @@
           consecutive: 'Consecutive',
           todayListTitle: "Today's 5 Waqt",
           todayJamatTitle: 'Masjid Jamaat Times',
-          editMasjidTimes: 'Edit Masjid Times',
+          editMasjidTimes: 'Edit Jamaat Times',
           waqtLabel: 'Waqt',
           jamatLabel: 'Jamaat',
-          filled: 'Filled',
+          filled: 'Logged',
           markPrayed: 'Mark Prayed',
           badgePrayed: 'Prayed',
           badgeReminder: 'Reminder Active',
           badgeJamatIn: (m) => `Jamaat in ${m}m`,
           badgeCheckInAt: (t) => `Check-in at ${t}`,
-          badgeFillIf: 'Fill if prayed',
+          badgeFillIf: 'Log if prayed',
           badgeUpcoming: 'Upcoming',
           testTitle: 'Test Reminder & Check-in Flow',
           testSub: 'Instant preview',
@@ -1433,7 +1457,7 @@
           resetModalCancel: 'Cancel',
           resetModalConfirm: 'Yes, Reset',
           historyTitle: '7-Day Salah Log',
-          historyDesc: "Tap any circle to fill or update a day's Salah.",
+          historyDesc: "Tap any circle to log or update a day's Salah.",
           thDate: 'Date',
           today: 'Today',
           yesterday: 'Yesterday',
@@ -1468,7 +1492,7 @@
           preTitle: (p) => `Prepare for ${p} Jamaat`,
           preSubtitle: (t) => `Masjid Jamaat at ${t}. Reminding every minute for 5 minutes.`,
           postTitle: (p) => `Did you pray ${p}?`,
-          postDesc: (p, t) => `45 minutes have passed since ${p} Jamaat (${t}). Say Yes to fill today's tracker and count your Salah.`,
+          postDesc: (p, t) => `45 minutes have passed since ${p} Jamaat (${t}). Tap Yes to log it in today's tracker.`,
           postNo: 'Not Yet',
           postYes: 'Yes, Prayed',
           postHowTitle: (p) => `How did you pray ${p}?`,
@@ -1551,12 +1575,12 @@
           detectNow: 'GPS',
           locDetecting: 'Getting phone location...',
           locDetected: (c) => `Location set to ${c}`,
-          locDenied: 'Location permission denied. Please turn on phone Location.',
+          locDenied: 'Location permission denied. Please enable Location in your phone settings.',
           locUnavail: 'GPS unavailable here. Enter city manually.',
           toastLocSaved: 'Location updated',
           toastStopped: 'Pre-Jamaat reminders stopped',
           toastMuted: 'Chime muted',
-          toastFilled: (p) => `${p} filled & counted!`,
+          toastFilled: (p) => `${p} logged & counted!`,
           toastReset: 'Restored default Rangpur times',
           toastUpdated: (p, isJamat) => `${p} ${isJamat ? 'Jamaat' : 'Waqt'} updated`,
           toastNotifGranted: 'Notifications enabled',
@@ -1596,7 +1620,7 @@
           consecutive: 'টানা',
           todayListTitle: 'আজকের ৫ ওয়াক্ত',
           todayJamatTitle: 'মসজিদে জামাতের সময়',
-          editMasjidTimes: 'মসজিদের সময় ঠিক করুন',
+          editMasjidTimes: 'জামাতের সময় ঠিক করুন',
           waqtLabel: 'ওয়াক্ত',
           jamatLabel: 'জামাত',
           filled: 'আদায় হয়েছে',
@@ -1605,7 +1629,7 @@
           badgeReminder: 'রিমাইন্ডার চলছে',
           badgeJamatIn: (m) => `জামাত ${m} মি. পর`,
           badgeCheckInAt: (t) => `চেক-ইন ${t}`,
-          badgeFillIf: 'পড়ে থাকলে পূরণ করুন',
+          badgeFillIf: 'পড়ে থাকলে যোগ করুন',
           badgeUpcoming: 'আসছে',
           testTitle: 'রিমাইন্ডার ও চেক-ইন টেস্ট করুন',
           testSub: 'তাৎক্ষণিক প্রিভিউ',
@@ -1632,12 +1656,12 @@
           startModalToday: (w, jt) => `আপনার সালাহ আজকের <strong class="font-extrabold" style="color:#10b981;">${w}</strong> জামাত (${jt}) থেকে গণনা শুরু হবে।`,
           startModalTomorrow: (w, jt) => `আজকের জামাতের সময় শেষ হয়েছে। আপনার সালাহ আগামীকালের <strong class="font-extrabold" style="color:#10b981;">${w}</strong> জামাত (${jt}) থেকে গণনা শুরু হবে।`,
           startModalWarn: 'একটি ওয়াক্তও মিস করলে হৃদয় শূন্যে রিসেট হয়ে যাবে।',
-          startModalOk: 'ইনশাআল্লাহ্',
+          startModalOk: 'ইনশাআল্লাহ',
           missedModalTitle: 'হৃদয় শূন্যে রিসেট হয়েছে',
           missedModalDesc: (w) => `আপনি <strong class="font-extrabold" style="color:#dc2626;">${w}</strong> ওয়াক্ত মিস করায় আপনার হৃদয় শূন্যে রিসেট হয়ে গেছে।`,
-          missedModalBtn: 'ইনশাআল্লাহ্, এবার আমি পারব',
+          missedModalBtn: 'ইনশাআল্লাহ, এবার আমি পারব',
           preOffModalTitle: 'প্রি-জামাত অ্যালার্ম বন্ধ করবেন?',
-          preOffModalDesc: 'আপনি কি নিশ্চিত? নামাজের আগে প্রি-জামাত অ্যালার্ম আর বাজবে না।',
+          preOffModalDesc: 'আপনি কি নিশ্চিত? সালাহর আগে প্রি-জামাত অ্যালার্ম আর বাজবে না।',
           preOffModalCancel: 'চালু রাখুন',
           preOffModalConfirm: 'হ্যাঁ, বন্ধ করুন',
           resetModalTitle: '৪০ দিনের চ্যালেঞ্জ রিসেট করবেন?',
@@ -1645,7 +1669,7 @@
           resetModalCancel: 'বাতিল',
           resetModalConfirm: 'হ্যাঁ, রিসেট করুন',
           historyTitle: '৭ দিনের সালাহ লগ',
-          historyDesc: 'যেকোনো দিনের সালাহ পূরণ বা পরিবর্তন করতে ট্যাপ করুন।',
+          historyDesc: 'যেকোনো দিনের সালাহ যোগ বা পরিবর্তন করতে ট্যাপ করুন।',
           thDate: 'তারিখ',
           today: 'আজ',
           yesterday: 'গতকাল',
@@ -1666,7 +1690,7 @@
           qiblaSub: 'কাবার দিক দেখুন',
           qiblaPoint: 'ফোনের উপরের দিক কাবার দিকে ঘোরান',
           qiblaAligned: 'কিবলার দিকে সঠিক!',
-          qiblaKm: (km) => `কাবা শরীফ থেকে ${km} কি.মি.`,
+          qiblaKm: (km) => `কাবা শরিফ থেকে ${km} কি.মি.`,
           qiblaHeading: (deg) => `ফোনের দিক: ${deg}°`,
           qiblaEnableSensor: 'সেন্সর চালু করুন',
           qiblaSensorActive: 'লাইভ সেন্সর চালু',
@@ -1678,9 +1702,9 @@
           pulseBadge: (n, isTest) => `রিমাইন্ডার ${n} / ৫${isTest ? ' (টেস্ট)' : ''}`,
           minsLeft: (m) => `জামাতের ${m} মি. বাকি`,
           preTitle: (p) => `${p} জামাতের জন্য প্রস্তুত হোন`,
-          preSubtitle: (t) => `মসজিদে জামাত ${t}। ৫ মিনিট ধরে প্রতি মিনিটে মনে করিয়ে দেওয়া হবে।`,
+          preSubtitle: (t) => `মসজিদে জামাত ${t}। ৫ মিনিট ধরে প্রতি মিনিটে রিমাইন্ডার দেওয়া হবে।`,
           postTitle: (p) => `আপনি কি ${p} সালাহ আদায় করেছেন?`,
-          postDesc: (p, t) => `${p} জামাতের (${t}) ৪৫ মিনিট পার হয়েছে। হ্যাঁ বললে আজকের তালিকায় পূরণ হবে এবং মোট সালাহ গণনা হবে।`,
+          postDesc: (p, t) => `${p} জামাতের (${t}) ৪৫ মিনিট পার হয়েছে। হ্যাঁ চাপলে আজকের ট্র্যাকারে যোগ হবে এবং মোট সালাহ গণনা হবে।`,
           postNo: 'এখনো না',
           postYes: 'হ্যাঁ, পড়েছি',
           postHowTitle: (p) => `${p} সালাহ কীভাবে আদায় করেছেন?`,
@@ -1713,7 +1737,7 @@
           remIntervalMins: 'বিরতি (মি.)',
           remDurationMins: 'স্থায়িত্ব (মি.)',
           postJamatToggle: 'জামাত-পরবর্তী চেক-ইন',
-          postJamatToggleSub: 'জামাতের পর নামাজ পড়েছেন কি না জিজ্ঞাসা',
+          postJamatToggleSub: 'জামাতের পর সালাহ পড়েছেন কি না',
           postDelayMins: 'জামাতের কত মিনিট পর জিজ্ঞাসা করবে',
           chimeStyle: 'অ্যালার্ম সাউন্ড',
           chimeSoft: 'ফজর অ্যালার্ম',
@@ -1726,7 +1750,7 @@
           navSettings: 'সেটিংস',
           settingsTitle: 'সেটিংস',
           settingsDesc: 'ভাষা, অ্যাপ থিম, ওয়ালপেপার এবং লোকেশন পরিবর্তন করুন।',
-          setLang: 'ভাষা (Language)',
+          setLang: 'ভাষা',
           setLangSub: 'English অথবা বাংলা',
           setTheme: 'অ্যাপ থিম',
           setThemeSub: 'হালকা বা ডার্ক শেডের থিম বেছে নিন',
@@ -1763,12 +1787,12 @@
           detectNow: 'জিপিএস',
           locDetecting: 'ফোনের লোকেশন নেওয়া হচ্ছে...',
           locDetected: (c) => `লোকেশন সেট হয়েছে: ${c}`,
-          locDenied: 'লোকেশন পারমিশন পাওয়া যায়নি। ফোনের Location চালু করুন।',
+          locDenied: 'লোকেশন অনুমতি পাওয়া যায়নি। ফোনের লোকেশন চালু করুন।',
           locUnavail: 'জিপিএস পাওয়া যাচ্ছে না। শহরের নাম লিখে সেভ করুন।',
           toastLocSaved: 'লোকেশন আপডেট হয়েছে',
-          toastStopped: 'জামাত-পূর্ব রিমাইন্ডার বন্ধ হয়েছে',
+          toastStopped: 'প্রি-জামাত রিমাইন্ডার বন্ধ করা হয়েছে',
           toastMuted: 'সাউন্ড মিউট করা হয়েছে',
-          toastFilled: (p) => `${p} পূরণ ও গণনা করা হয়েছে!`,
+          toastFilled: (p) => `${p} সালাহ সংরক্ষণ করা হয়েছে!`,
           toastReset: 'রংপুরের ডিফল্ট সময় ফিরিয়ে আনা হয়েছে',
           toastUpdated: (p, isJamat) => `${p}-এর ${isJamat ? 'জামাত' : 'ওয়াক্ত'} সময় আপডেট হয়েছে`,
           toastNotifGranted: 'নোটিফিকেশন চালু হয়েছে',
@@ -1779,6 +1803,7 @@
 
       let state = {
         lang: 'en',
+        fontSize: 'md',
         appTheme: 'white',
         wallpaper: 'kaaba',
         location: '',
@@ -1804,12 +1829,14 @@
         challenge40: { active: false, startDate: null, startMins: 0, baselineLogs: {}, missedNote: null, pendingMissedPopup: null },
         alertMode: 'sound',
         hasSeenWelcomeSetup: false,
+        hasEditedMasjidTimes: false,
         preJamatAck: {},
         postJamatDismissed: {},
         firedPulses: {}
       };
 
       let activeTab = 'today';
+      let isPlayingEditMasjidIntro = false;
       let audioCtx = null;
       let activePreJamat = null;
       let activePostJamatPrayer = null;
@@ -1897,6 +1924,7 @@
               state.alertMode = 'vibrate';
             }
             if (typeof parsed.hasSeenWelcomeSetup === 'boolean') state.hasSeenWelcomeSetup = parsed.hasSeenWelcomeSetup;
+            if (typeof parsed.hasEditedMasjidTimes === 'boolean') state.hasEditedMasjidTimes = parsed.hasEditedMasjidTimes;
             if (parsed.preJamatAck) state.preJamatAck = parsed.preJamatAck;
             if (parsed.postJamatDismissed) state.postJamatDismissed = parsed.postJamatDismissed;
             if (parsed.firedPulses) state.firedPulses = parsed.firedPulses;
@@ -2222,9 +2250,6 @@
         document.getElementById('lblQiblaModalTitle').textContent = tr.qiblaTitle;
         document.getElementById('qiblaSensorBtn').textContent = tr.qiblaEnableSensor;
         document.getElementById('lblQiblaGps').textContent = tr.detectNow;
-        document.getElementById('lblWelcomeTitle').textContent = tr.welcomeTitle;
-        document.getElementById('lblWelcomeDesc').textContent = tr.welcomeDesc;
-        document.getElementById('lblWelcomeProceed').textContent = tr.welcomeProceed;
         document.getElementById('lblHistJamaat').textContent = tr.optJamaat;
         document.getElementById('lblHistOntime').textContent = tr.optOntime;
         document.getElementById('lblHistLate').textContent = tr.optLate;
@@ -2258,6 +2283,10 @@
       }
 
       function renderToday() {
+        const editMasjidTriangle = document.getElementById('editMasjidTriangle');
+        if (editMasjidTriangle && !isPlayingEditMasjidIntro) {
+          editMasjidTriangle.classList.toggle('hidden', !!state.hasEditedMasjidTimes);
+        }
         const tr = t();
         const todayKey = getDateKey();
         const todayLog = state.logs[todayKey] || {};
@@ -2414,6 +2443,7 @@
             const prayer = state.prayers.find(pr => pr.id === id);
             if (prayer && e.target.value) {
               prayer[field] = e.target.value;
+              if (field === 'jamatTime') state.hasEditedMasjidTimes = true;
               saveState();
               renderAll();
               showToast(t().toastUpdated(prayerName(prayer), field === 'jamatTime'));
@@ -2889,12 +2919,20 @@
         const dismissedToday = state.postJamatDismissed[todayKey] || {};
         const todayLog = state.logs[todayKey] || {};
         const postDelay = Math.max(5, state.postJamatDelayMins || 45);
-        if (state.hasSeenWelcomeSetup && state.postJamatEnabled && !activePostJamatPrayer) {
+        if (state.postJamatEnabled) {
           for (const p of state.prayers) {
             const jamatMins = parseTimeToMinutes(p.jamatTime);
             const minsSinceJamat = nowMins - jamatMins;
             if (minsSinceJamat >= postDelay && !todayLog[p.id] && !dismissedToday[p.id]) {
-              openPostJamatModal(p);
+              if (!state.postJamatDismissed[todayKey]) state.postJamatDismissed[todayKey] = {};
+              state.postJamatDismissed[todayKey][p.id] = true;
+              saveState();
+              const tr = t();
+              const pName = prayerName(p);
+              sendBrowserNotification(
+                tr.postTitle(pName),
+                tr.postDesc(pName, format12Hour(p.jamatTime))
+              );
               break;
             }
           }
@@ -3025,6 +3063,21 @@
           btn.className = `wp-btn py-2 px-2.5 rounded-xl border text-xs font-semibold transition text-center ${active ? 'bg-emerald-700 text-white border-emerald-600 shadow-sm' : 'bg-slate-100 text-slate-700 border-slate-200'}`;
         });
 
+        const fontScaleMap = { sm: '14.5px', md: '16px', lg: '18px' };
+        document.documentElement.style.fontSize = fontScaleMap[state.fontSize] || '16px';
+        const isBnFont = state.lang === 'bn';
+        const lblFs = document.getElementById('lblSetFontSize');
+        const lblFsSub = document.getElementById('lblSetFontSizeSub');
+        if (lblFs) lblFs.textContent = isBnFont ? 'ফন্টের আকার' : 'Font Size';
+        if (lblFsSub) lblFsSub.textContent = isBnFont ? 'অ্যাপের লেখার আকার পরিবর্তন করুন' : 'Adjust app text size';
+        const fsLabels = isBnFont ? { sm: 'ছোট', md: 'মাঝারি', lg: 'বড়' } : { sm: 'Small', md: 'Medium', lg: 'Large' };
+        document.querySelectorAll('.font-size-btn').forEach(btn => {
+          const sz = btn.getAttribute('data-font-size');
+          const active = sz === (state.fontSize || 'md');
+          btn.textContent = fsLabels[sz] || sz;
+          btn.className = `font-size-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition ${active ? 'bg-emerald-700 text-white shadow-sm' : 'text-slate-600'}`;
+        });
+
         const enBtn = document.getElementById('langEnBtn');
         const bnBtn = document.getElementById('langBnBtn');
         enBtn.className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.lang === 'en' ? 'bg-emerald-700 text-white shadow-sm' : 'text-slate-600'}`;
@@ -3057,7 +3110,16 @@
         });
       }
 
-      function switchTab(tabName) {
+      function switchTab(tabName, slideDir = null) {
+        const TAB_ORDER = ['today', 'reminder', 'history', 'settings'];
+        const prevTab = activeTab;
+        if (!slideDir && prevTab !== tabName) {
+          const oldIdx = prevTab === 'times' ? 0 : TAB_ORDER.indexOf(prevTab);
+          const newIdx = tabName === 'times' ? 1 : TAB_ORDER.indexOf(tabName);
+          if (oldIdx !== -1 && newIdx !== -1 && oldIdx !== newIdx) {
+            slideDir = newIdx > oldIdx ? 'right' : 'left';
+          }
+        }
         activeTab = tabName;
         const hero = document.getElementById('heroHeader');
         const spacer = document.getElementById('heroSpacer');
@@ -3079,8 +3141,19 @@
           }
         }
         ['today', 'reminder', 'times', 'history', 'settings'].forEach(tName => {
-          document.getElementById(`tab-${tName}`).classList.toggle('hidden', tName !== tabName);
+          const el = document.getElementById(`tab-${tName}`);
+          el.style.transform = '';
+          el.style.transition = '';
+          el.classList.remove('tab-slide-right', 'tab-slide-left');
+          el.classList.toggle('hidden', tName !== tabName);
         });
+        if (slideDir && prevTab !== tabName) {
+          const targetEl = document.getElementById(`tab-${tabName}`);
+          if (targetEl) {
+            void targetEl.offsetWidth;
+            targetEl.classList.add(slideDir === 'right' ? 'tab-slide-right' : 'tab-slide-left');
+          }
+        }
         document.querySelectorAll('.tab-btn').forEach(btn => {
           btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
         });
@@ -3101,8 +3174,126 @@
         btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
       });
 
-      document.getElementById('goToTimesBtn').addEventListener('click', () => switchTab('times'));
+      document.getElementById('goToTimesBtn').addEventListener('click', () => {
+        if (!state.hasEditedMasjidTimes) {
+          state.hasEditedMasjidTimes = true;
+          saveState();
+          const tri = document.getElementById('editMasjidTriangle');
+          if (tri) tri.classList.add('hidden');
+        }
+        switchTab('times');
+      });
       document.getElementById('backFromTimesBtn').addEventListener('click', () => switchTab('today'));
+
+      // Smooth horizontal swipe navigation between main pages (both directions)
+      (function initPageSwipeNavigation() {
+        const TAB_ORDER = ['today', 'reminder', 'history', 'settings'];
+        let startX = 0;
+        let startY = 0;
+        let draggingHoriz = false;
+        let swipeIgnored = false;
+
+        function shouldIgnore(target) {
+          const hasOpenModal = !!document.querySelector('.fixed.inset-0.z-50:not(.hidden)');
+          const inInteractive = target && target.closest && target.closest('input, select, textarea, canvas');
+          const ox = target && target.closest && target.closest('.overflow-x-auto');
+          const canScrollX = ox && (ox.scrollWidth > ox.clientWidth + 4);
+          return hasOpenModal || !!inInteractive || !!canScrollX;
+        }
+
+        function resetActiveDrag() {
+          const cur = document.getElementById(`tab-${activeTab}`);
+          if (cur) {
+            cur.style.transition = 'transform 0.2s ease-out';
+            cur.style.transform = '';
+            setTimeout(() => { if (cur) cur.style.transition = ''; }, 210);
+          }
+        }
+
+        function handleSwipeEnd(dx, dy) {
+          if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy) * 1.05) {
+            resetActiveDrag();
+            return;
+          }
+          if (activeTab === 'times') {
+            if (dx > 42) {
+              switchTab('today', 'left');
+            } else {
+              resetActiveDrag();
+            }
+            return;
+          }
+          const idx = TAB_ORDER.indexOf(activeTab);
+          if (idx === -1) { resetActiveDrag(); return; }
+          if (dx < 0 && idx < TAB_ORDER.length - 1) {
+            switchTab(TAB_ORDER[idx + 1], 'right');
+          } else if (dx > 0 && idx > 0) {
+            switchTab(TAB_ORDER[idx - 1], 'left');
+          } else {
+            resetActiveDrag();
+          }
+        }
+
+        document.addEventListener('touchstart', (e) => {
+          if (e.touches.length !== 1) { swipeIgnored = true; return; }
+          swipeIgnored = shouldIgnore(e.target);
+          draggingHoriz = false;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        }, { passive: true });
+
+        document.addEventListener('touchmove', (e) => {
+          if (swipeIgnored || e.touches.length !== 1) return;
+          const dx = e.touches[0].clientX - startX;
+          const dy = e.touches[0].clientY - startY;
+          if (!draggingHoriz) {
+            if (Math.abs(dx) > 16 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+              draggingHoriz = true;
+            } else if (Math.abs(dy) > 18) {
+              swipeIgnored = true;
+              return;
+            }
+          }
+          if (draggingHoriz) {
+            const cur = document.getElementById(`tab-${activeTab}`);
+            if (cur) {
+              const clamped = Math.max(-70, Math.min(70, dx * 0.35));
+              cur.style.transition = 'none';
+              cur.style.transform = `translateX(${clamped}px)`;
+            }
+          }
+        }, { passive: true });
+
+        document.addEventListener('touchend', (e) => {
+          if (swipeIgnored || !e.changedTouches || e.changedTouches.length !== 1) {
+            resetActiveDrag();
+            return;
+          }
+          const dx = e.changedTouches[0].clientX - startX;
+          const dy = e.changedTouches[0].clientY - startY;
+          handleSwipeEnd(dx, dy);
+        }, { passive: true });
+
+        document.addEventListener('touchcancel', () => {
+          swipeIgnored = true;
+          draggingHoriz = false;
+          resetActiveDrag();
+        }, { passive: true });
+
+        // Desktop mouse drag support for preview testing
+        let mouseDown = false;
+        document.addEventListener('mousedown', (e) => {
+          if (e.button !== 0 || shouldIgnore(e.target)) { mouseDown = false; return; }
+          mouseDown = true;
+          startX = e.clientX;
+          startY = e.clientY;
+        });
+        document.addEventListener('mouseup', (e) => {
+          if (!mouseDown) return;
+          mouseDown = false;
+          handleSwipeEnd(e.clientX - startX, e.clientY - startY);
+        });
+      })();
 
       document.getElementById('langEnBtn').addEventListener('click', () => {
         state.lang = 'en';
@@ -3114,6 +3305,17 @@
         state.lang = 'bn';
         saveState();
         renderAll();
+      });
+
+      document.querySelectorAll('.font-size-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sz = btn.getAttribute('data-font-size');
+          if (sz === 'sm' || sz === 'md' || sz === 'lg') {
+            state.fontSize = sz;
+            saveState();
+            renderAll();
+          }
+        });
       });
 
       document.querySelectorAll('.app-theme-btn').forEach(btn => {
@@ -3521,7 +3723,14 @@
       });
 
       document.getElementById('testPostJamatBtn').addEventListener('click', () => {
-        openPostJamatModal(state.prayers[1]);
+        const sample = state.prayers[1];
+        const tr = t();
+        const pName = prayerName(sample);
+        sendBrowserNotification(
+          tr.postTitle(pName),
+          tr.postDesc(pName, format12Hour(sample.jamatTime))
+        );
+        showToast(state.lang === 'bn' ? 'পোস্ট-জামাত নোটিফিকেশন পাঠানো হয়েছে' : 'Post-Jamaat notification sent');
       });
 
       const HERO_EXPANDED_H = 386;
@@ -4152,29 +4361,6 @@
         );
       });
 
-      function selectWelcomeLang(lang) {
-        state.lang = lang;
-        saveState();
-        renderAll();
-        document.getElementById('welcomeStep1').classList.add('hidden');
-        document.getElementById('welcomeStep2').classList.remove('hidden');
-        lucide.createIcons();
-      }
-      document.getElementById('welcomeLangEnBtn').addEventListener('click', () => selectWelcomeLang('en'));
-      document.getElementById('welcomeLangBnBtn').addEventListener('click', () => selectWelcomeLang('bn'));
-      document.getElementById('welcomeBackLangBtn').addEventListener('click', () => {
-        document.getElementById('welcomeStep2').classList.add('hidden');
-        document.getElementById('welcomeStep1').classList.remove('hidden');
-        lucide.createIcons();
-      });
-
-      document.getElementById('welcomeProceedBtn').addEventListener('click', () => {
-        state.hasSeenWelcomeSetup = true;
-        saveState();
-        document.getElementById('welcomeSetupModal').classList.add('hidden');
-        switchTab('times');
-      });
-
       function refreshAndroidStabilityBanner() {
         const homeAlert = document.getElementById('androidStabilityHomeAlert');
         const card = document.getElementById('androidStabilityCard');
@@ -4338,7 +4524,48 @@
             window.AndroidAlarmBridge.downloadAndInstallUpdate(pendingAppUpdate.apkUrl, pendingAppUpdate.latestVersion);
           }
         });
+        if (window.AndroidAlarmBridge && typeof window.AndroidAlarmBridge.getPendingUpdateResult === 'function') {
+          try {
+            const pendingJson = window.AndroidAlarmBridge.getPendingUpdateResult();
+            if (pendingJson) window.onAndroidUpdateResult(pendingJson, true);
+          } catch (e) {}
+        }
       }
+
+      function playEditMasjidIntro() {
+        if (state.hasEditedMasjidTimes) return;
+        const btn = document.getElementById('goToTimesBtn');
+        const tri = document.getElementById('editMasjidTriangle');
+        if (!btn || !tri) return;
+
+        isPlayingEditMasjidIntro = true;
+        tri.classList.add('hidden');
+
+        setTimeout(() => {
+          const rect = btn.getBoundingClientRect();
+          const targetY = Math.max(0, rect.top + window.scrollY - 180);
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+
+          setTimeout(() => {
+            if (!state.hasEditedMasjidTimes) {
+              tri.classList.remove('hidden');
+            }
+            isPlayingEditMasjidIntro = false;
+          }, 480);
+        }, 160);
+      }
+
+      function selectWelcomeLang(lang) {
+        state.lang = lang;
+        state.hasSeenWelcomeSetup = true;
+        saveState();
+        document.getElementById('welcomeSetupModal').classList.add('hidden');
+        renderAll();
+        showMissedResetPopupIfNeeded();
+        playEditMasjidIntro();
+      }
+      document.getElementById('welcomeLangEnBtn').addEventListener('click', () => selectWelcomeLang('en'));
+      document.getElementById('welcomeLangBnBtn').addEventListener('click', () => selectWelcomeLang('bn'));
 
       loadState();
       initAppUpdateUI();

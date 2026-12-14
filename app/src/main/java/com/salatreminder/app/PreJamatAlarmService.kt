@@ -135,7 +135,7 @@ class PreJamatAlarmService : Service() {
         )
 
         val title = if (lang == "bn") "$prayerName জামাতের $minsLeft মিনিট বাকি" else "$prayerName Jamaat in $minsLeft min"
-        val body = if (lang == "bn") "নামাজের জন্য প্রস্তুতি নিন, ওজু করে আসুন।" else "Prepare for Salah, perform Wudu."
+        val body = if (lang == "bn") "সালাহর জন্য প্রস্তুতি নিন, ওজু করে নিন।" else "Prepare for Salah, perform Wudu."
         val stopLbl = if (lang == "bn") "আমি যাচ্ছি" else "I'm going"
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
