@@ -12,10 +12,22 @@
   <style>
     body {
       font-family: 'Inter', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-weight: 500;
+      -webkit-font-smoothing: antialiased;
       background-color: #f3f7f5;
       color: #0f172a;
       -webkit-tap-highlight-color: transparent;
     }
+    h1, h2, h3, .font-extrabold {
+      font-weight: 850 !important;
+      letter-spacing: -0.015em;
+    }
+    h1 { font-size: 1.42rem !important; line-height: 1.25 !important; }
+    h2 { font-size: 1.15rem !important; line-height: 1.28 !important; }
+    h3 { font-size: 1.02rem !important; line-height: 1.3 !important; }
+    #lblSettingsTitle { font-size: 1.45rem !important; line-height: 1.22 !important; }
+    .font-semibold { font-weight: 650 !important; }
+    .font-bold { font-weight: 750 !important; }
     @keyframes pulseRing {
       0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.45); }
       50% { box-shadow: 0 0 0 10px rgba(217, 119, 6, 0); }
@@ -30,23 +42,104 @@
     .pointer-bounce {
       animation: pointerBounce 1s ease-in-out infinite;
     }
+    #appSplashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #065985;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      will-change: opacity, transform;
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #appSplashScreen.splash-hide {
+      opacity: 0;
+      transform: scale3d(1.03, 1.03, 1);
+      pointer-events: none;
+    }
+    @keyframes splashPopIn {
+      0% { opacity: 0; transform: scale3d(0.94, 0.94, 1); }
+      100% { opacity: 1; transform: scale3d(1, 1, 1); }
+    }
+    .splash-lockup {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      animation: splashPopIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
     html, body {
       overscroll-behavior-x: none;
       touch-action: pan-y;
     }
+    #heroHeader, #waqtWheelBox, #waqtWheelInnerText, #heroBannerSideInfo,
+    #tab-today, #tab-reminder, #tab-history, #tab-calendar, #tab-settings, #tab-times {
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    #tab-today, #tab-reminder, #tab-history, #tab-calendar, #tab-settings, #tab-times {
+      contain: layout style;
+    }
     @keyframes tabSlideFromRight {
-      0% { opacity: 0.35; transform: translateX(48px); }
-      100% { opacity: 1; transform: translateX(0); }
+      0% { opacity: 0.35; transform: translate3d(44px, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
     @keyframes tabSlideFromLeft {
-      0% { opacity: 0.35; transform: translateX(-48px); }
-      100% { opacity: 1; transform: translateX(0); }
+      0% { opacity: 0.35; transform: translate3d(-44px, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
+
+    .cal-day-box {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 1.5px solid rgba(148, 163, 184, 0.42);
+      background-color: rgba(148, 163, 184, 0.08);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.14s ease;
+    }
+    .cal-day-box:active { transform: scale(0.92); }
+    body.is-dark .cal-day-box {
+      border-color: rgba(148, 163, 184, 0.3);
+      background-color: rgba(148, 163, 184, 0.06);
+    }
+    .cal-day-box.cal-future {
+      opacity: 0.38;
+      border-style: dashed;
+    }
+    .cal-day-fill {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column-reverse;
+      pointer-events: none;
+    }
+    .cal-day-slice {
+      width: 100%;
+      height: 20%;
+    }
+
+
     .tab-slide-right {
-      animation: tabSlideFromRight 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: tabSlideFromRight 0.22s cubic-bezier(0.2, 0.9, 0.2, 1);
+    }
+    @keyframes sheetSlideUp {
+      0% { opacity: 0; transform: translate3d(0, 32px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .sheet-slide-up {
+      animation: sheetSlideUp 0.24s cubic-bezier(0.2, 0.9, 0.2, 1);
+      will-change: transform, opacity;
     }
     .tab-slide-left {
-      animation: tabSlideFromLeft 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: tabSlideFromLeft 0.22s cubic-bezier(0.2, 0.9, 0.2, 1);
     }
     .tab-btn.active {
       color: #065f46;
@@ -259,6 +352,15 @@
       background-color: #d97706 !important;
       border-color: #d97706 !important;
     }
+    body .mode-excused-solid {
+      background-color: #ec4899 !important;
+      border-color: #ec4899 !important;
+      color: #ffffff !important;
+    }
+    body .mode-excused-solid:hover {
+      background-color: #db2777 !important;
+      border-color: #db2777 !important;
+    }
     body .mode-late-badge {
       background-color: #fef3c7 !important;
       color: #92400e !important;
@@ -329,6 +431,32 @@
   </style>
 </head>
 <body class="min-h-screen pb-24">
+  <!-- Full-Screen Blue Loading Splash Screen -->
+  <div id="appSplashScreen" role="status" aria-label="Loading Salah Reminder and Tracker">
+    <div class="splash-lockup">
+      <svg width="74" height="74" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="splashLogoBg" x1="50" y1="0" x2="50" y2="100" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#046EA7"/>
+            <stop offset="100%" stop-color="#0DA0E3"/>
+          </linearGradient>
+        </defs>
+        <rect width="100" height="100" rx="26" fill="url(#splashLogoBg)"/>
+        <circle cx="50" cy="50" r="30" stroke="#39B0E8" stroke-width="5.5"/>
+        <path d="M50 20 A30 30 0 0 1 79.4 55.8" stroke="#8CE218" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="36" cy="39" r="7" fill="#39B0E8" opacity="0.45"/>
+        <circle cx="36" cy="39" r="4.8" fill="#FBBF24"/>
+        <path d="M36 51 L50 47 L64 51 V68 H36 Z" fill="#182232"/>
+        <path d="M36 54.5 L50 50.5 L64 54.5 V57.5 L50 53.5 L36 57.5 Z" fill="#CBD5E1"/>
+        <rect x="31.5" y="66.5" width="37" height="4.2" rx="2.1" fill="#0F172A"/>
+      </svg>
+      <div style="display:flex;flex-direction:column;justify-content:center;">
+        <div style="color:#FFFFFF;font-size:36px;font-weight:800;line-height:1.05;letter-spacing:-0.02em;">Salah</div>
+        <div style="color:#9CE62A;font-size:10.5px;font-weight:700;letter-spacing:0.18em;margin-top:5px;text-transform:uppercase;white-space:nowrap;">REMINDER &amp; TRACKER</div>
+      </div>
+    </div>
+  </div>
+
 
   <!-- Dynamic Salat-Time Hero Header -->
   <header id="heroHeader" class="fixed top-0 inset-x-0 z-30 overflow-hidden text-white" style="background: linear-gradient(180deg, #272f41 0%, #333c4f 100%);">
@@ -353,14 +481,14 @@
     <div class="relative z-10 max-w-xl mx-auto px-4 pt-3 pb-0">
       <!-- Top Corner Info: Dates (Left) & Location (Right) -->
       <div id="heroExpandedTop" class="flex items-start justify-between gap-2 pt-0.5">
-        <div class="text-left">
+        <button id="heroDateTrigger" type="button" class="text-left cursor-pointer active:opacity-80 transition focus:outline-none">
           <div id="headerDate" class="text-xs font-semibold text-white/95">Fri, Dec 11, 2026</div>
-          <div id="headerHijriDate" class="text-[11px] font-medium text-amber-200/95 mt-0.5">1 Rajab 1448 AH</div>
-        </div>
-        <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-white/95 bg-black/20 px-2.5 py-1 rounded-full border border-white/10 backdrop-blur-sm shrink-0">
+          <div id="headerHijriDate" class="text-[11px] font-medium text-amber-200/95 mt-0.5 underline decoration-amber-200/40 underline-offset-2">1 Rajab 1448 AH</div>
+        </button>
+        <button id="heroLocationTrigger" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white/95 bg-black/20 hover:bg-black/30 px-2.5 py-1 rounded-full border border-white/10 backdrop-blur-sm shrink-0 cursor-pointer active:scale-95 transition">
           <span>🇧🇩</span>
           <span id="heroLocation">Rangpur</span>
-        </div>
+        </button>
       </div>
 
       <!-- Waqt Countdown Wheel (Glides smoothly from center to left banner) -->
@@ -386,10 +514,10 @@
             <div id="bannerWaqtTime" class="text-lg font-mono font-bold text-white leading-tight">00:00:00</div>
           </div>
           <div class="text-right shrink-0">
-            <div class="inline-flex items-center gap-1 text-[11px] font-semibold text-white/95 bg-black/25 px-2 py-0.5 rounded-full">
+            <button id="bannerLocationTrigger" type="button" class="inline-flex items-center gap-1 text-[11px] font-semibold text-white/95 bg-black/25 hover:bg-black/35 px-2 py-0.5 rounded-full cursor-pointer active:scale-95 transition">
               <span>🇧🇩</span>
               <span id="bannerLocation">Rangpur</span>
-            </div>
+            </button>
             <div id="bannerDateShort" class="text-[10px] text-amber-200/90 mt-0.5">2 Rajab 1448 AH</div>
           </div>
         </div>
@@ -626,16 +754,23 @@
         </div>
         <button id="homeFixStabilityBtn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-100 text-white text-xs font-semibold shrink-0 transition">Fix</button>
       </div>
-      <!-- Upper Section: Today's 5 Waqt (Start - End Time) -->
-      <div class="flex items-center justify-between">
-        <h2 id="lblTodayListTitle" class="text-sm font-bold text-slate-800">Today's 5 Waqt</h2>
+      <!-- Upper Section: Today's Salah times -->
+      <div class="flex items-center gap-2 pt-1">
+        <span class="w-1 h-4 rounded-full bg-amber-400 shrink-0"></span>
+        <h2 id="lblTodayListTitle" class="text-base font-extrabold text-slate-900">Today's 5 Waqt</h2>
       </div>
 
-      <div id="todayPrayerList" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden divide-y divide-slate-100"></div>
+      <div class="bg-white rounded-3xl p-3.5 border border-slate-200/80 shadow-sm space-y-2.5">
+        <p id="lblTodayTapHint" class="text-[11px] font-medium text-slate-500 px-1">Tap a prayer to log or update status</p>
+        <div id="todayPrayerList" class="space-y-1.5"></div>
+      </div>
 
-      <!-- Lower Section: Masjid Jamaat Times (With Edit Jamaat Times button) -->
-      <div class="flex items-end justify-between">
-        <h2 id="lblTodayJamatTitle" class="text-sm font-bold text-slate-800 pb-0.5">Masjid Jamaat Times</h2>
+      <!-- Lower Section: Masjid Jamaat times -->
+      <div class="flex items-end justify-between pt-1">
+        <div class="flex items-center gap-2 pb-0.5">
+          <span class="w-1 h-4 rounded-full bg-amber-400 shrink-0"></span>
+          <h2 id="lblTodayJamatTitle" class="text-base font-extrabold text-slate-900">Masjid Jamaat times</h2>
+        </div>
         <div class="flex flex-col items-end">
           <span id="editMasjidTriangle" class="hidden pointer-bounce mr-10 mb-0.5" aria-hidden="true">
             <svg width="16" height="11" viewBox="0 0 16 11" fill="none">
@@ -644,15 +779,17 @@
           </span>
           <button id="goToTimesBtn" type="button" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800 flex items-center gap-1">
             <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-            <span id="lblEditMasjidTimes">Edit Jamaat Times</span>
+            <span id="lblEditMasjidTimes">Edit Times</span>
           </button>
         </div>
       </div>
 
-      <div id="todayJamatList" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden divide-y divide-slate-100"></div>
+      <div class="bg-white rounded-3xl p-3.5 border border-slate-200/80 shadow-sm">
+        <div id="todayJamatList" class="space-y-1.5"></div>
+      </div>
 
       <!-- Prohibited Salah Times (Sunrise, Midday/Zawal, Sunset) -->
-      <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm">
+      <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm">
         <div class="flex items-center justify-between mb-2">
           <span id="lblProhibitedTitle" class="text-xs font-bold text-rose-600 flex items-center gap-1.5">
             <i data-lucide="ban" class="w-3.5 h-3.5"></i>
@@ -731,11 +868,12 @@
 
     <!-- TAB: REMINDER SETTINGS & INSTANT PREVIEW -->
     <section id="tab-reminder" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-4">
-        <div>
-          <h2 id="lblRemPageTitle" class="text-sm font-bold text-slate-900">Reminder Settings</h2>
-          <p id="lblRemPageDesc" class="text-xs text-slate-500 mt-0.5">Customize pre-Jamaat alerts, repeat timing, and post-Jamaat check-in.</p>
-        </div>
+      <div class="flex items-center gap-2 pt-1">
+        <span class="w-1 h-4 rounded-full bg-amber-400 shrink-0"></span>
+        <h2 id="lblRemPageTitle" class="text-base font-extrabold text-slate-900">Reminder Settings</h2>
+      </div>
+      <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm space-y-4">
+        <p id="lblRemPageDesc" class="text-xs text-slate-500">Customize pre-Jamaat alerts, repeat timing, and post-Jamaat check-in.</p>
 
         <!-- Pre-Jamaat Toggle & Timing -->
         <div class="pt-3 border-t border-slate-100 space-y-3">
@@ -744,7 +882,7 @@
               <span id="lblPreJamatToggle" class="text-xs font-semibold text-slate-800 block">Pre-Jamaat Alarm</span>
               <span id="lblPreJamatToggleSub" class="text-[11px] text-slate-500">Continuous alerts before Jamaat</span>
             </div>
-            <button id="preJamatToggleBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition">On</button>
+            <button id="preJamatToggleBtn" type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-emerald-600 transition-colors focus:outline-none"><span class="toggle-knob inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform translate-x-6"></span></button>
           </div>
 
           <div class="grid grid-cols-3 gap-2">
@@ -779,7 +917,7 @@
               <span id="lblPostJamatToggle" class="text-xs font-semibold text-slate-800 block">Post-Jamaat Check-in</span>
               <span id="lblPostJamatToggleSub" class="text-[11px] text-slate-500">Ask if you prayed after Jamaat</span>
             </div>
-            <button id="postJamatToggleBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition">On</button>
+            <button id="postJamatToggleBtn" type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-emerald-600 transition-colors focus:outline-none"><span class="toggle-knob inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform translate-x-6"></span></button>
           </div>
 
           <label class="block">
@@ -788,33 +926,10 @@
           </label>
         </div>
 
-        <!-- Reminder Alert Mode (Single Button: Sound On / Vibrate / Both) -->
-        <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-100">
-          <div>
-            <span id="lblSetSound" class="text-xs font-semibold text-slate-800 block">Reminder Alert</span>
-            <span id="lblSetSoundSub" class="text-[11px] text-slate-500">Tap to switch: Sound On, Vibrate, or Both</span>
-          </div>
-          <button id="alertModeBtn" type="button" aria-label="Sound On" title="Sound On" class="p-2.5 rounded-xl flex items-center justify-center border transition shrink-0">
-            <i id="alertModeIcon" data-lucide="volume-2" class="w-4 h-4"></i>
-          </button>
-        </div>
-
-        <!-- Alert Tone Style -->
-        <div class="pt-3 border-t border-slate-100">
-          <span id="lblChimeStyle" class="text-xs font-semibold text-slate-800 block mb-2">Alert Chime Style</span>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" data-chime="soft" class="chime-btn py-2 px-2 rounded-xl border text-xs font-semibold transition">Soft Chime</button>
-            <button type="button" data-chime="bell" class="chime-btn py-2 px-2 rounded-xl border text-xs font-semibold transition">Classic Bell</button>
-            <button type="button" data-chime="double" class="chime-btn py-2 px-2 rounded-xl border text-xs font-semibold transition">Double Tone</button>
-            <button type="button" data-chime="alarm" class="chime-btn py-2 px-2 rounded-xl border text-xs font-semibold transition">Default Alarm</button>
-            <button type="button" data-chime="masjid" class="chime-btn py-2 px-2 rounded-xl border text-xs font-semibold transition">Masjid Chime</button>
-            <button type="button" data-chime="urgent" class="chime-btn py-2 px-2 rounded-xl border text-xs font-semibold transition">Urgent Beep</button>
-          </div>
-        </div>
       </div>
 
-      <!-- Instant Preview Card (Moved from Home) -->
-      <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+      <!-- Test Reminder & Check-in Flow -->
+      <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm">
         <div class="flex items-center justify-between mb-2.5">
           <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
             <i data-lucide="flask-conical" class="w-4 h-4 text-emerald-700"></i>
@@ -823,11 +938,11 @@
           <span id="lblTestSub" class="text-[11px] text-slate-400">Instant preview</span>
         </div>
         <div class="grid grid-cols-2 gap-2">
-          <button id="testPreJamatBtn" type="button" class="py-2.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+          <button id="testPreJamatBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-semibold transition flex items-center justify-center gap-1.5">
             <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
             <span id="lblTestPreBtn">Test 5-Min Reminder</span>
           </button>
-          <button id="testPostJamatBtn" type="button" class="py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+          <button id="testPostJamatBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-semibold transition flex items-center justify-center gap-1.5">
             <i data-lucide="message-circle-question" class="w-3.5 h-3.5"></i>
             <span id="lblTestPostBtn">Test 45-Min Check-in</span>
           </button>
@@ -851,16 +966,19 @@
 
     <!-- TAB 2: MASJID TIMES -->
     <section id="tab-times" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <button id="backFromTimesBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-800">
-            <i data-lucide="arrow-left" class="w-4 h-4"></i>
-            <span id="lblBackToHome">Back to Home</span>
-          </button>
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <div class="flex items-center gap-2">
+          <span class="w-1 h-4 rounded-full bg-amber-400 shrink-0"></span>
+          <h2 id="lblTimesTitle" class="text-base font-extrabold text-slate-900">Salah &amp; Masjid Jamaat Times</h2>
         </div>
+        <button id="backFromTimesBtn" type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:text-emerald-800">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span id="lblBackToHome">Back to Home</span>
+        </button>
+      </div>
+      <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm">
         <div class="flex items-start justify-between gap-2 mb-3">
           <div>
-            <h2 id="lblTimesTitle" class="text-sm font-bold text-slate-900">Salah &amp; Masjid Jamaat Times</h2>
             <p id="lblTimesDesc" class="text-xs text-slate-500 mt-0.5">Set each Waqt start time and your local masjid's Jamaat time. Reminders fire 15m before Jamaat (every 1m for 5m) and check-in asks 45m after Jamaat.</p>
           </div>
         </div>
@@ -877,7 +995,7 @@
     <!-- TAB 3: HISTORY & STATS -->
     <section id="tab-history" class="hidden space-y-4">
       <!-- 40-Day Salah Challenge Card -->
-      <div id="challenge40Card" class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative">
+      <div id="challenge40Card" class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm relative">
         <div id="challengeInactiveView" class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <div id="challengeMiniHeart" class="w-11 h-11 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center shrink-0 transition-transform duration-300">
@@ -928,28 +1046,33 @@
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
-        <div class="flex items-center justify-between mb-3">
-          <div>
-            <h2 id="lblHistoryTitle" class="text-sm font-bold text-slate-900">7-Day Salah Log</h2>
-            <p id="lblHistoryDesc" class="text-xs text-slate-500">Tap any circle to fill or update a day's Salah.</p>
-          </div>
-          <span id="historyWeekCount" class="text-xs font-bold bg-emerald-50 text-emerald-800 px-2.5 py-1 rounded-full">0 / 35</span>
+      <div class="flex items-center justify-between pt-1">
+        <div class="flex items-center gap-2">
+          <span class="w-1 h-4 rounded-full bg-amber-400 shrink-0"></span>
+          <h2 id="lblHistoryTitle" class="text-base font-extrabold text-slate-900">Personal Tracker</h2>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b border-slate-100 text-[11px] font-semibold text-slate-500">
-                <th id="thDate" class="py-2 pr-2">Date</th>
-                <th id="thFajr" class="py-2 text-center">Fajr</th>
-                <th id="thDhuhr" class="py-2 text-center">Dhuhr</th>
-                <th id="thAsr" class="py-2 text-center">Asr</th>
-                <th id="thMaghrib" class="py-2 text-center">Maghrib</th>
-                <th id="thIsha" class="py-2 text-center">Isha</th>
-              </tr>
-            </thead>
-            <tbody id="historyTableBody" class="divide-y divide-slate-100 text-xs"></tbody>
-          </table>
+      </div>
+      <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <p id="lblHistoryDesc" class="text-xs text-slate-500 min-w-0">Tap any circle to log or update a day's Salah.</p>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="openCalendarBtn" type="button" class="inline-flex items-center gap-1 text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-1.5 rounded-full transition">
+              <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
+              <span id="lblOpenCalendarBtn">12 Months</span>
+            </button>
+            <span id="historyWeekCount" class="text-xs font-bold bg-emerald-50 text-emerald-800 px-2.5 py-1.5 rounded-full tabular-nums">0 / 35</span>
+          </div>
+        </div>
+        <div>
+          <div class="grid grid-cols-[58px_repeat(5,1fr)] items-center pb-2.5 px-2 border-b border-slate-100 text-[11px] font-semibold text-slate-500">
+            <span id="thDate" class="text-[10px] leading-tight">7 Days</span>
+            <span id="thFajr" class="text-center">Fajr</span>
+            <span id="thDhuhr" class="text-center">Dhuhr</span>
+            <span id="thAsr" class="text-center">Asr</span>
+            <span id="thMaghrib" class="text-center">Maghrib</span>
+            <span id="thIsha" class="text-center">Isha</span>
+          </div>
+          <div id="historyTableBody" class="mt-2 space-y-1"></div>
         </div>
       </div>
 
@@ -977,170 +1100,258 @@
       </div>
     </section>
 
+    <!-- SUB-PAGE: MONTHLY CALENDAR -->
+    <section id="tab-calendar" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <button id="backToHistoryFromCalBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/70 px-3 py-1.5 rounded-xl transition">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span id="lblCalendarBack">Back</span>
+          </button>
+          <span id="calMonthSummary" class="text-[11px] font-bold bg-emerald-50 text-emerald-800 px-2.5 py-1 rounded-full tabular-nums">0 / 155</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <button id="calPrevMonthBtn" type="button" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200/70 flex items-center justify-center text-slate-700 transition" aria-label="Previous Month">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <div class="text-center">
+            <h2 id="calMonthYearLabel" class="text-base font-extrabold text-slate-900">December 2026</h2>
+            <p id="lblCalendarSubtitle" class="text-[11px] text-slate-500">Slide left for next month • Tap any day to log</p>
+          </div>
+          <button id="calNextMonthBtn" type="button" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200/70 flex items-center justify-center text-slate-700 transition" aria-label="Next Month">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div id="calMonthSwipeArea" class="mt-3 select-none">
+          <div id="calWeekdayHeader" class="grid grid-cols-7 gap-1.5 mb-1.5 text-center text-[11px] font-bold text-slate-400"></div>
+          <div id="calSingleMonthGrid" class="grid grid-cols-7 gap-1.5"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-slate-100 text-[11px] font-semibold text-slate-600">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span><span id="lblCalLegendJamaat">In Jamaat</span></span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-blue-600 inline-block"></span><span id="lblCalLegendOntime">On Time</span></span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span><span id="lblCalLegendLate">Late</span></span>
+          </div>
+          <span id="lblCalLegendFillHint" class="text-[10px] text-slate-400">1–5 Waqt fill</span>
+        </div>
+      </div>
+    </section>
+
     <!-- TAB 4: SETTINGS -->
-    <section id="tab-settings" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-4">
-        <div>
-          <h2 id="lblSettingsTitle" class="text-sm font-bold text-slate-900">Settings</h2>
-          <p id="lblSettingsDesc" class="text-xs text-slate-500 mt-0.5">Customize language, theme, location, and reminder sound.</p>
-        </div>
+    <section id="tab-settings" class="hidden space-y-3">
+      <div class="px-1 pb-1">
+        <h2 id="lblSettingsTitle" class="text-xl font-extrabold text-slate-900">Settings</h2>
+      </div>
 
-        <!-- Language -->
-        <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
-          <div>
-            <span id="lblSetLang" class="text-xs font-semibold text-slate-800 block">Language</span>
-            <span id="lblSetLangSub" class="text-[11px] text-slate-500">English or বাংলা</span>
+      <div class="space-y-2.5">
+        <!-- Prayer & Jamaat Times -->
+        <button id="setRowTimesBtn" type="button" class="w-full bg-white rounded-2xl px-4 py-3.5 border border-slate-200/80 shadow-sm flex items-center justify-between gap-3 text-left transition active:scale-[0.99]">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <span class="w-9 h-9 rounded-xl bg-slate-100 text-emerald-700 flex items-center justify-center shrink-0">
+              <i data-lucide="clock-3" class="w-5 h-5"></i>
+            </span>
+            <span id="lblSetRowTimes" class="text-sm font-semibold text-slate-900 truncate">Prayer Times</span>
           </div>
-          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
-            <button id="langEnBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">English</button>
-            <button id="langBnBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">বাংলা</button>
-          </div>
-        </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+        </button>
 
-        <!-- Font Size -->
-        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
-          <div>
-            <span id="lblSetFontSize" class="text-xs font-semibold text-slate-800 block">Font Size</span>
-            <span id="lblSetFontSizeSub" class="text-[11px] text-slate-500">Adjust app text size</span>
+        <!-- Notifications & Alarms -->
+        <button id="setRowNotifBtn" type="button" class="w-full bg-white rounded-2xl px-4 py-3.5 border border-slate-200/80 shadow-sm flex items-center justify-between gap-3 text-left transition active:scale-[0.99]">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <span class="w-9 h-9 rounded-xl bg-slate-100 text-amber-600 flex items-center justify-center shrink-0">
+              <i data-lucide="megaphone" class="w-5 h-5"></i>
+            </span>
+            <span id="lblSetRowNotif" class="text-sm font-semibold text-slate-900 truncate">Notifications &amp; Alarms</span>
           </div>
-          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
-            <button type="button" data-font-size="sm" class="font-size-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Small</button>
-            <button type="button" data-font-size="md" class="font-size-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Medium</button>
-            <button type="button" data-font-size="lg" class="font-size-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Large</button>
-          </div>
-        </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+        </button>
 
-        <!-- App Theme (White/Cream & Dark Shades) -->
-        <div class="pt-3 border-t border-slate-100 space-y-2.5">
-          <div>
-            <span id="lblSetTheme" class="text-xs font-semibold text-slate-800 block">App Theme</span>
-            <span id="lblSetThemeSub" class="text-[11px] text-slate-500">Choose light shades or dark shades</span>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <button type="button" data-app-theme="white" class="app-theme-btn p-2 rounded-xl border text-left transition flex items-center gap-2">
-              <span class="w-4 h-4 rounded-full border border-slate-300 shrink-0" style="background: linear-gradient(135deg, #ffffff 55%, #059669 55%);"></span>
-              <span class="text-[11px] font-semibold truncate">White</span>
-            </button>
-            <button type="button" data-app-theme="offwhite" class="app-theme-btn p-2 rounded-xl border text-left transition flex items-center gap-2">
-              <span class="w-4 h-4 rounded-full border border-stone-300 shrink-0" style="background: linear-gradient(135deg, #f5f5f4 55%, #0f766e 55%);"></span>
-              <span class="text-[11px] font-semibold truncate">Off White</span>
-            </button>
-            <button type="button" data-app-theme="cream" class="app-theme-btn p-2 rounded-xl border text-left transition flex items-center gap-2">
-              <span class="w-4 h-4 rounded-full border border-amber-300 shrink-0" style="background: linear-gradient(135deg, #fbf5e6 55%, #b45309 55%);"></span>
-              <span class="text-[11px] font-semibold truncate">Cream</span>
-            </button>
-            <button type="button" data-app-theme="ivory" class="app-theme-btn p-2 rounded-xl border text-left transition flex items-center gap-2">
-              <span class="w-4 h-4 rounded-full border border-stone-300 shrink-0" style="background: linear-gradient(135deg, #f4f3ed 55%, #4d7c0f 55%);"></span>
-              <span class="text-[11px] font-semibold truncate">Ivory</span>
-            </button>
-            <button type="button" data-app-theme="slate" class="app-theme-btn p-2 rounded-xl border text-left transition flex items-center gap-2">
-              <span class="w-4 h-4 rounded-full border border-slate-600 shrink-0" style="background: linear-gradient(135deg, #0f172a 55%, #3b82f6 55%);"></span>
-              <span class="text-[11px] font-semibold truncate">Slate Dark</span>
-            </button>
-            <button type="button" data-app-theme="charcoal" class="app-theme-btn p-2 rounded-xl border text-left transition flex items-center gap-2">
-              <span class="w-4 h-4 rounded-full border border-zinc-600 shrink-0" style="background: linear-gradient(135deg, #121417 55%, #10b981 55%);"></span>
-              <span class="text-[11px] font-semibold truncate">Charcoal</span>
-            </button>
-            <button type="button" data-app-theme="obsidian" class="app-theme-btn p-2 rounded-xl border text-left transition flex items-center gap-2">
-              <span class="w-4 h-4 rounded-full border border-zinc-600 shrink-0" style="background: linear-gradient(135deg, #09090b 55%, #f59e0b 55%);"></span>
-              <span class="text-[11px] font-semibold truncate">Obsidian</span>
-            </button>
-            <button type="button" data-app-theme="navy" class="app-theme-btn p-2 rounded-xl border text-left transition flex items-center gap-2">
-              <span class="w-4 h-4 rounded-full border border-indigo-800 shrink-0" style="background: linear-gradient(135deg, #0a1122 55%, #6366f1 55%);"></span>
-              <span class="text-[11px] font-semibold truncate">Deep Navy</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Home Wallpaper -->
-        <div class="pt-3 border-t border-slate-100">
-          <span id="lblSetWallpaper" class="text-xs font-semibold text-slate-800 block mb-2">Home Wallpaper</span>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <button type="button" data-wallpaper="kaaba" class="wp-btn py-2 px-2.5 rounded-xl border text-xs font-semibold transition text-center">Kaaba</button>
-            <button type="button" data-wallpaper="madina" class="wp-btn py-2 px-2.5 rounded-xl border text-xs font-semibold transition text-center">Madinah</button>
-            <button type="button" data-wallpaper="masjid" class="wp-btn py-2 px-2.5 rounded-xl border text-xs font-semibold transition text-center">Masjid</button>
-            <button type="button" data-wallpaper="desert" class="wp-btn py-2 px-2.5 rounded-xl border text-xs font-semibold transition text-center">Desert</button>
-          </div>
-        </div>
-
-        <!-- My Location (Auto GPS + Manual) -->
-        <div class="pt-3 border-t border-slate-100 space-y-2.5">
-          <div class="flex items-center justify-between gap-3">
-            <div>
-              <span id="lblSetLocation" class="text-xs font-semibold text-slate-800 block">My Location</span>
-              <span id="lblSetLocationSub" class="text-[11px] text-slate-500">Auto-detect from phone GPS or enter manually</span>
+        <!-- Appearance (Text Size, Themes, Wallpaper) -->
+        <button id="setRowAppearanceBtn" type="button" class="w-full bg-white rounded-2xl px-4 py-3.5 border border-slate-200/80 shadow-sm flex items-center justify-between gap-3 text-left transition active:scale-[0.99]">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <span class="w-9 h-9 rounded-xl bg-slate-100 text-indigo-600 flex items-center justify-center shrink-0">
+              <i data-lucide="paintbrush" class="w-5 h-5"></i>
+            </span>
+            <div class="min-w-0">
+              <span id="lblSetRowAppearance" class="text-sm font-semibold text-slate-900 block truncate">Appearance</span>
+              <span id="lblSetRowAppearanceSub" class="text-[11px] text-slate-500 block truncate">Text size, themes &amp; wallpaper</span>
             </div>
-            <button id="autoLocToggleBtn" type="button" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition">
-              <i data-lucide="locate-fixed" class="w-3.5 h-3.5 shrink-0"></i>
-              <span id="autoLocLabel">Auto Off</span>
-            </button>
           </div>
-          <div class="flex items-center gap-2 w-full">
-            <input id="locationInput" type="text" placeholder="e.g. Rangpur" class="min-w-0 flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-            <button id="detectLocNowBtn" type="button" class="shrink-0 whitespace-nowrap px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-1 transition" title="Use phone GPS">
-              <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
-              <span id="lblDetectNow">GPS</span>
-            </button>
-            <button id="saveLocationBtn" type="button" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition">
-              Save
-            </button>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+        </button>
+
+        <!-- Languages -->
+        <button id="setRowLangBtn" type="button" class="w-full bg-white rounded-2xl px-4 py-3.5 border border-slate-200/80 shadow-sm flex items-center justify-between gap-3 text-left transition active:scale-[0.99]">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <span class="w-9 h-9 rounded-xl bg-slate-100 text-blue-600 flex items-center justify-center shrink-0">
+              <i data-lucide="languages" class="w-5 h-5"></i>
+            </span>
+            <span id="lblSetLang" class="text-sm font-semibold text-slate-900 truncate">Languages</span>
           </div>
-          <p id="locStatusMsg" class="hidden text-[11px] text-emerald-700 font-medium"></p>
-        </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="setRowLangBadge" class="text-[11px] font-semibold text-slate-500">English</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+          </div>
+        </button>
+
+        <!-- Gender -->
+        <button id="setRowGenderBtn" type="button" class="w-full bg-white rounded-2xl px-4 py-3.5 border border-slate-200/80 shadow-sm flex items-center justify-between gap-3 text-left transition active:scale-[0.99]">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <span class="w-9 h-9 rounded-xl bg-slate-100 text-teal-600 flex items-center justify-center shrink-0">
+              <i data-lucide="user" class="w-5 h-5"></i>
+            </span>
+            <span id="lblSetGender" class="text-sm font-semibold text-slate-900 truncate">Gender</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="setRowGenderBadge" class="text-[11px] font-semibold text-slate-500">Male</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+          </div>
+        </button>
+
+        <!-- My Location -->
+        <button id="setRowLocationBtn" type="button" class="w-full bg-white rounded-2xl px-4 py-3.5 border border-slate-200/80 shadow-sm flex items-center justify-between gap-3 text-left transition active:scale-[0.99]">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <span class="w-9 h-9 rounded-xl bg-slate-100 text-rose-600 flex items-center justify-center shrink-0">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </span>
+            <span id="lblSetLocation" class="text-sm font-semibold text-slate-900 truncate">My Location</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="setRowLocBadge" class="text-[11px] font-semibold text-slate-500 max-w-[110px] truncate">Rangpur</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+          </div>
+        </button>
 
         <!-- App Updates (Android APK only) -->
-        <div id="appUpdateSettingsRow" class="hidden pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
-          <div>
-            <span id="lblAppUpdateTitle" class="text-xs font-semibold text-slate-800 block">App Updates</span>
-            <span id="lblAppUpdateVer" class="text-[11px] text-slate-500">Version 1.0</span>
+        <div id="appUpdateSettingsRow" class="hidden w-full bg-white rounded-2xl px-4 py-3.5 border border-slate-200/80 shadow-sm flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <span class="w-9 h-9 rounded-xl bg-slate-100 text-emerald-700 flex items-center justify-center shrink-0">
+              <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+            </span>
+            <div class="min-w-0">
+              <span id="lblAppUpdateTitle" class="text-sm font-semibold text-slate-900 block truncate">App Updates</span>
+              <span id="lblAppUpdateVer" class="text-[11px] text-slate-500 block truncate">Version 1.0</span>
+            </div>
           </div>
           <button id="checkAppUpdateBtn" type="button" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition">Check for Updates</button>
         </div>
-
       </div>
     </section>
 
   </main>
 
   <!-- Post-Jamaat 45-Min Check-In Modal -->
-  <div id="postJamatModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl border border-slate-100">
-      <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
-        <i data-lucide="sparkles" class="w-6 h-6"></i>
+      <!-- Arabic (Hijri) Calendar Modal -->
+  <div id="hijriCalendarModal" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
+    <div class="sheet-slide-up bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-slate-200 max-h-[88vh] overflow-y-auto space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p id="lblHijriCalEyebrow" class="text-[10px] font-bold tracking-widest uppercase text-amber-500">HIJRI CALENDAR</p>
+          <h3 id="hijriCalMonthTitle" class="text-xl font-extrabold text-slate-900 mt-0.5">Rajab 1448 AH</h3>
+          <p id="hijriCalTodaySub" class="text-xs text-slate-500 mt-0.5">--</p>
+        </div>
+        <button id="closeHijriCalBtn" type="button" class="p-2 rounded-xl bg-slate-100 text-slate-600 hover:text-slate-900 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
       </div>
-      <div id="postJamatStep1">
-        <h2 class="text-lg font-bold text-slate-900 text-center mt-3" id="postJamatTitle">Did you pray Dhuhr?</h2>
-        <p class="text-xs text-slate-600 text-center mt-1.5" id="postJamatDesc">45 minutes have passed since Dhuhr Jamat. Log it now to fill today's tracker and update your Salah counter.</p>
-        <div class="mt-5 grid grid-cols-2 gap-3">
-          <button id="postJamatNoBtn" type="button" class="py-3 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition">
+      <div class="flex items-center justify-between gap-2">
+        <button id="hijriPrevMonthBtn" type="button" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200/70 flex items-center justify-center text-slate-700 transition">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+        </button>
+        <span id="hijriCalGregRange" class="text-xs font-semibold text-slate-500">--</span>
+        <button id="hijriNextMonthBtn" type="button" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200/70 flex items-center justify-center text-slate-700 transition">
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="hijriCalWeekdays" class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold text-slate-400"></div>
+      <div id="hijriCalGrid" class="grid grid-cols-7 gap-1.5"></div>
+    </div>
+  </div>
+
+  <!-- Calendar Day Detail Modal -->
+  <div id="calDayModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
+    <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl border border-slate-200/80 sheet-slide-up">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 id="calDayModalTitle" class="text-base font-extrabold text-slate-900">Date</h3>
+          <p id="calDayModalHint" class="text-xs text-slate-500">Tap any prayer circle to log or unlog.</p>
+        </div>
+        <button id="closeCalDayModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="calDayModalPrayers" class="grid grid-cols-5 gap-2 py-2"></div>
+    </div>
+  </div>
+
+  <div id="postJamatModal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
+    <div class="sheet-slide-up bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-slate-200 max-h-[86vh] overflow-y-auto space-y-4">
+      <div id="postJamatStep1" class="space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="salah-checkin-eyebrow text-[10px] font-bold tracking-widest uppercase text-amber-500">SALAH CHECK-IN</p>
+            <h2 class="text-xl font-extrabold text-slate-900 mt-0.5" id="postJamatTitle">Did you pray Dhuhr?</h2>
+            <p class="text-xs text-slate-500 mt-0.5" id="postJamatDesc">45 minutes have passed since Dhuhr Jamat. Log it now to fill today's tracker and update your Salah counter.</p>
+          </div>
+          <button type="button" id="closePostJamatStep1Btn" class="p-2 rounded-xl bg-slate-100 text-slate-600 hover:text-slate-900 transition shrink-0">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <button id="postJamatNoBtn" type="button" class="py-3 px-4 rounded-2xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition">
             Not Yet
           </button>
-          <button id="postJamatYesBtn" type="button" class="py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition flex items-center justify-center gap-1.5">
+          <button id="postJamatYesBtn" type="button" class="py-3 px-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition flex items-center justify-center gap-1.5">
             <i data-lucide="check-circle-2" class="w-4 h-4"></i>
             <span id="lblPostYes">Yes, Prayed</span>
           </button>
         </div>
       </div>
-      <div id="postJamatStep2" class="hidden">
-        <h2 class="text-lg font-bold text-slate-900 text-center mt-3" id="postJamatHowTitle">How did you pray?</h2>
-        <p class="text-xs text-slate-600 text-center mt-1.5" id="postJamatHowDesc">Choose one to fill today's tracker and update your count.</p>
-        <div class="mt-4 space-y-2.5">
-          <button id="postJamatOptJamaat" type="button" class="w-full py-3 px-4 rounded-xl mode-jamaat-solid text-white text-sm font-semibold transition flex items-center justify-center gap-2">
-            <i data-lucide="users" class="w-4 h-4"></i>
-            <span id="lblOptJamaat">In Jamaat</span>
-          </button>
-          <button id="postJamatOptOntime" type="button" class="w-full py-3 px-4 rounded-xl mode-ontime-solid text-white text-sm font-semibold transition flex items-center justify-center gap-2">
-            <i data-lucide="clock" class="w-4 h-4"></i>
-            <span id="lblOptOntime">On Time</span>
-          </button>
-          <button id="postJamatOptLate" type="button" class="w-full py-3 px-4 rounded-xl mode-late-solid text-white text-sm font-semibold transition flex items-center justify-center gap-2">
-            <i data-lucide="history" class="w-4 h-4"></i>
-            <span id="lblOptLate">Late</span>
+
+      <div id="postJamatStep2" class="hidden space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="salah-checkin-eyebrow text-[10px] font-bold tracking-widest uppercase text-amber-500">SALAH CHECK-IN</p>
+            <h2 class="text-xl font-extrabold text-slate-900 mt-0.5" id="postJamatHowTitle">How did you pray?</h2>
+            <p class="text-xs text-slate-500 mt-0.5" id="postJamatHowDesc">Choose one to fill today's tracker and update your count.</p>
+          </div>
+          <button type="button" id="closePostJamatStep2Btn" class="p-2 rounded-xl bg-slate-100 text-slate-600 hover:text-slate-900 transition shrink-0">
+            <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
-        <button id="postJamatBackBtn" type="button" class="mt-3 w-full py-2 text-xs font-semibold text-slate-500 hover:text-slate-700 transition">
-          Back
-        </button>
+        <div class="space-y-2.5 pt-1">
+          <button id="postJamatOptJamaat" type="button" class="w-full py-3.5 px-4 rounded-2xl mode-jamaat-solid text-white text-sm font-semibold transition flex items-center justify-between gap-3">
+            <span class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center"><i data-lucide="users" class="w-4 h-4"></i></span>
+              <span id="lblOptJamaat">In Jamaat</span>
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 opacity-80"></i>
+          </button>
+          <button id="postJamatOptOntime" type="button" class="w-full py-3.5 px-4 rounded-2xl mode-ontime-solid text-white text-sm font-semibold transition flex items-center justify-between gap-3">
+            <span class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center"><i data-lucide="clock" class="w-4 h-4"></i></span>
+              <span id="lblOptOntime">On Time</span>
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 opacity-80"></i>
+          </button>
+          <button id="postJamatOptLate" type="button" class="w-full py-3.5 px-4 rounded-2xl mode-late-solid text-white text-sm font-semibold transition flex items-center justify-between gap-3">
+            <span class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center"><i data-lucide="history" class="w-4 h-4"></i></span>
+              <span id="lblOptLate">Late</span>
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 opacity-80"></i>
+          </button>
+          <button id="postJamatOptExcused" type="button" class="hidden w-full py-3.5 px-4 rounded-2xl mode-excused-solid text-white text-sm font-semibold transition flex items-center justify-between gap-3">
+            <span class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center"><i data-lucide="heart-handshake" class="w-4 h-4"></i></span>
+              <span id="lblOptExcused">Excused</span>
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 opacity-80"></i>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -1320,16 +1531,304 @@
           Select your preferred app language to continue.
         </p>
         <div class="mt-5 grid grid-cols-2 gap-3">
-          <button id="welcomeLangEnBtn" type="button" class="py-3.5 px-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-sm font-bold transition flex flex-col items-center justify-center gap-1">
+          <button id="welcomeLangEnBtn" type="button" class="py-3.5 px-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-sm font-bold transition flex flex-col items-center justify-center gap-1.5">
+            <span class="w-9 h-9 rounded-full bg-white/90 border border-emerald-200 flex items-center justify-center text-lg shadow-xs" aria-hidden="true">🇬🇧</span>
             <span>English</span>
             <span class="text-[11px] font-medium text-emerald-700">Continue in English</span>
           </button>
-          <button id="welcomeLangBnBtn" type="button" class="py-3.5 px-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-emerald-600 hover:bg-emerald-50 text-slate-900 text-sm font-bold transition flex flex-col items-center justify-center gap-1">
+          <button id="welcomeLangBnBtn" type="button" class="py-3.5 px-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-emerald-600 hover:bg-emerald-50 text-slate-900 text-sm font-bold transition flex flex-col items-center justify-center gap-1.5">
+            <span class="w-9 h-9 rounded-full bg-white/90 border border-slate-200 flex items-center justify-center text-lg shadow-xs" aria-hidden="true">🇧🇩</span>
             <span>বাংলা</span>
             <span class="text-[11px] font-medium text-slate-600">বাংলায় চালিয়ে যান</span>
           </button>
         </div>
       </div>
+
+      <div id="welcomeStep2" class="hidden">
+        <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center mx-auto">
+          <i data-lucide="users" class="w-6 h-6"></i>
+        </div>
+        <h2 id="lblWelcomeGenderTitle" class="text-lg font-bold text-slate-900 text-center mt-3.5">Select Gender</h2>
+        <p id="lblWelcomeGenderDesc" class="text-xs text-slate-600 text-center mt-1.5 leading-relaxed">
+          Choose an option to personalize your Salah experience.
+        </p>
+        <div class="mt-5 grid grid-cols-2 gap-3">
+          <button id="welcomeGenderMaleBtn" type="button" class="py-4 px-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 text-slate-900 text-sm font-bold transition flex flex-col items-center justify-center gap-2">
+            <span class="w-11 h-11 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="10" cy="14" r="5"></circle>
+                <path d="M19 5l-5.4 5.4"></path>
+                <path d="M15 5h4v4"></path>
+              </svg>
+            </span>
+            <span id="lblWelcomeMale">Male</span>
+          </button>
+          <button id="welcomeGenderFemaleBtn" type="button" class="py-4 px-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-rose-500 hover:bg-rose-50 text-slate-900 text-sm font-bold transition flex flex-col items-center justify-center gap-2">
+            <span class="w-11 h-11 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="9" r="5"></circle>
+                <path d="M12 14v7"></path>
+                <path d="M9 18h6"></path>
+              </svg>
+            </span>
+            <span id="lblWelcomeFemale">Female</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Sub-Sheet: Appearance (Text Size, Themes, Wallpaper) -->
+    <!-- Settings Sheet: Notifications & Alarms -->
+    <!-- Settings Sheet: Gender -->
+  <div id="settingsGenderSheet" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
+    <div class="sheet-slide-up bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-slate-200 max-h-[86vh] overflow-y-auto space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="settings-sheet-eyebrow text-[10px] font-bold tracking-widest uppercase text-amber-500">SETTINGS</p>
+          <h3 id="lblSheetGenderTitle" class="text-xl font-extrabold text-slate-900 mt-0.5">Gender</h3>
+          <p id="lblSheetGenderSub" class="text-xs text-slate-500 mt-0.5">Select your gender preference.</p>
+        </div>
+        <button type="button" data-close-sheet="settingsGenderSheet" class="p-2 rounded-xl bg-slate-100 text-slate-600 hover:text-slate-900 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="space-y-2.5 pt-2">
+        <button id="genderMaleBtn" type="button" class="w-full py-3.5 px-4 rounded-2xl border text-sm font-semibold transition flex items-center justify-between gap-3">
+          <span class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="10" cy="14" r="5"></circle>
+                <path d="M19 5l-5.4 5.4"></path>
+                <path d="M15 5h4v4"></path>
+              </svg>
+            </span>
+            <span id="lblGenderMale">Male</span>
+          </span>
+          <i id="genderMaleCheck" data-lucide="check" class="w-4 h-4 hidden"></i>
+        </button>
+        <button id="genderFemaleBtn" type="button" class="w-full py-3.5 px-4 rounded-2xl border text-sm font-semibold transition flex items-center justify-between gap-3">
+          <span class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="9" r="5"></circle>
+                <path d="M12 14v7"></path>
+                <path d="M9 18h6"></path>
+              </svg>
+            </span>
+            <span id="lblGenderFemale">Female</span>
+          </span>
+          <i id="genderFemaleCheck" data-lucide="check" class="w-4 h-4 hidden"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settingsNotifSheet" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
+    <div class="sheet-slide-up bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-slate-200 max-h-[86vh] overflow-y-auto space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="settings-sheet-eyebrow text-[10px] font-bold tracking-widest uppercase text-amber-500">SETTINGS</p>
+          <h3 id="lblSheetNotifTitle" class="text-xl font-extrabold text-slate-900 mt-0.5">Notifications &amp; Alarms</h3>
+          <p id="lblSheetNotifSub" class="text-xs text-slate-500 mt-0.5">Customize alarm sound and test your alarms.</p>
+        </div>
+        <button type="button" data-close-sheet="settingsNotifSheet" class="p-2 rounded-xl bg-slate-100 text-slate-600 hover:text-slate-900 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Alarm Sound -->
+      <div class="pt-3 border-t border-slate-100 space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-slate-100 text-amber-600 flex items-center justify-center shrink-0">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+            </span>
+            <div>
+              <span id="lblSetSound" class="text-xs font-bold text-slate-800 block">Alarm Sound</span>
+              <span id="lblSetSoundSub" class="text-[11px] text-slate-500">Tap to switch: Sound On, Vibrate, or Both</span>
+            </div>
+          </div>
+          <button id="alertModeBtn" type="button" aria-label="Sound On" title="Sound On" class="p-2.5 rounded-xl flex items-center justify-center border transition shrink-0">
+            <i id="alertModeIcon" data-lucide="volume-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div>
+          <span id="lblChimeStyle" class="text-xs font-semibold text-slate-800 block mb-2">Alert Chime Style</span>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-chime="soft" class="chime-btn py-2 px-2 rounded-xl border text-xs font-semibold transition">Soft Chime</button>
+            <button type="button" data-chime="bell" class="chime-btn py-2 px-2 rounded-xl border text-xs font-semibold transition">Classic Bell</button>
+            <button type="button" data-chime="double" class="chime-btn py-2 px-2 rounded-xl border text-xs font-semibold transition">Double Tone</button>
+            <button type="button" data-chime="alarm" class="chime-btn py-2 px-2 rounded-xl border text-xs font-semibold transition">Default Alarm</button>
+            <button type="button" data-chime="masjid" class="chime-btn py-2 px-2 rounded-xl border text-xs font-semibold transition">Masjid Chime</button>
+            <button type="button" data-chime="urgent" class="chime-btn py-2 px-2 rounded-xl border text-xs font-semibold transition">Urgent Beep</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="settingsAppearanceSheet" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
+    <div class="sheet-slide-up bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-slate-200 max-h-[86vh] overflow-y-auto space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="settings-sheet-eyebrow text-[10px] font-bold tracking-widest uppercase text-amber-500">SETTINGS</p>
+          <h3 id="lblSheetAppearanceTitle" class="text-xl font-extrabold text-slate-900 mt-0.5">Appearance</h3>
+          <p id="lblSheetAppearanceSub" class="text-xs text-slate-500 mt-0.5">Customize text size, app theme, and home wallpaper.</p>
+        </div>
+        <button type="button" data-close-sheet="settingsAppearanceSheet" class="p-2 rounded-xl bg-slate-100 text-slate-600 hover:text-slate-900 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Text Size -->
+      <div class="pt-3 border-t border-slate-100 space-y-2.5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-lg bg-slate-100 text-emerald-700 flex items-center justify-center shrink-0">
+            <i data-lucide="type" class="w-4 h-4"></i>
+          </span>
+          <div>
+            <span id="lblSetFontSize" class="text-xs font-bold text-slate-800 block">Text Size</span>
+            <span id="lblSetFontSizeSub" class="text-[11px] text-slate-500">Adjust app text size</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-font-size="sm" class="font-size-btn py-2.5 px-3 rounded-xl border text-xs font-semibold transition">Small</button>
+          <button type="button" data-font-size="md" class="font-size-btn py-2.5 px-3 rounded-xl border text-xs font-semibold transition">Medium</button>
+          <button type="button" data-font-size="lg" class="font-size-btn py-2.5 px-3 rounded-xl border text-xs font-semibold transition">Large</button>
+        </div>
+      </div>
+
+      <!-- Themes -->
+      <div class="pt-3 border-t border-slate-100 space-y-2.5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-lg bg-slate-100 text-indigo-600 flex items-center justify-center shrink-0">
+            <i data-lucide="palette" class="w-4 h-4"></i>
+          </span>
+          <div>
+            <span id="lblSetTheme" class="text-xs font-bold text-slate-800 block">Themes</span>
+            <span id="lblSetThemeSub" class="text-[11px] text-slate-500">Choose light shades or dark shades</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-app-theme="white" class="app-theme-btn p-2.5 rounded-xl border text-left transition flex items-center gap-2">
+            <span class="w-4 h-4 rounded-full border border-slate-300 shrink-0" style="background: linear-gradient(135deg, #ffffff 55%, #059669 55%);"></span>
+            <span class="text-xs font-semibold truncate">White</span>
+          </button>
+          <button type="button" data-app-theme="offwhite" class="app-theme-btn p-2.5 rounded-xl border text-left transition flex items-center gap-2">
+            <span class="w-4 h-4 rounded-full border border-stone-300 shrink-0" style="background: linear-gradient(135deg, #f5f5f4 55%, #0f766e 55%);"></span>
+            <span class="text-xs font-semibold truncate">Off White</span>
+          </button>
+          <button type="button" data-app-theme="cream" class="app-theme-btn p-2.5 rounded-xl border text-left transition flex items-center gap-2">
+            <span class="w-4 h-4 rounded-full border border-amber-300 shrink-0" style="background: linear-gradient(135deg, #fbf5e6 55%, #b45309 55%);"></span>
+            <span class="text-xs font-semibold truncate">Cream</span>
+          </button>
+          <button type="button" data-app-theme="ivory" class="app-theme-btn p-2.5 rounded-xl border text-left transition flex items-center gap-2">
+            <span class="w-4 h-4 rounded-full border border-stone-300 shrink-0" style="background: linear-gradient(135deg, #f4f3ed 55%, #4d7c0f 55%);"></span>
+            <span class="text-xs font-semibold truncate">Ivory</span>
+          </button>
+          <button type="button" data-app-theme="slate" class="app-theme-btn p-2.5 rounded-xl border text-left transition flex items-center gap-2">
+            <span class="w-4 h-4 rounded-full border border-slate-600 shrink-0" style="background: linear-gradient(135deg, #0f172a 55%, #3b82f6 55%);"></span>
+            <span class="text-xs font-semibold truncate">Slate Dark</span>
+          </button>
+          <button type="button" data-app-theme="charcoal" class="app-theme-btn p-2.5 rounded-xl border text-left transition flex items-center gap-2">
+            <span class="w-4 h-4 rounded-full border border-zinc-600 shrink-0" style="background: linear-gradient(135deg, #121417 55%, #10b981 55%);"></span>
+            <span class="text-xs font-semibold truncate">Charcoal</span>
+          </button>
+          <button type="button" data-app-theme="obsidian" class="app-theme-btn p-2.5 rounded-xl border text-left transition flex items-center gap-2">
+            <span class="w-4 h-4 rounded-full border border-zinc-600 shrink-0" style="background: linear-gradient(135deg, #09090b 55%, #f59e0b 55%);"></span>
+            <span class="text-xs font-semibold truncate">Obsidian</span>
+          </button>
+          <button type="button" data-app-theme="navy" class="app-theme-btn p-2.5 rounded-xl border text-left transition flex items-center gap-2">
+            <span class="w-4 h-4 rounded-full border border-indigo-800 shrink-0" style="background: linear-gradient(135deg, #0a1122 55%, #6366f1 55%);"></span>
+            <span class="text-xs font-semibold truncate">Deep Navy</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Home Wallpaper -->
+      <div class="pt-3 border-t border-slate-100 space-y-2.5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-lg bg-slate-100 text-amber-600 flex items-center justify-center shrink-0">
+            <i data-lucide="image" class="w-4 h-4"></i>
+          </span>
+          <span id="lblSetWallpaper" class="text-xs font-bold text-slate-800">Home Wallpaper</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-wallpaper="kaaba" class="wp-btn py-2.5 px-3 rounded-xl border text-xs font-semibold transition text-center">Kaaba</button>
+          <button type="button" data-wallpaper="madina" class="wp-btn py-2.5 px-3 rounded-xl border text-xs font-semibold transition text-center">Madinah</button>
+          <button type="button" data-wallpaper="masjid" class="wp-btn py-2.5 px-3 rounded-xl border text-xs font-semibold transition text-center">Masjid</button>
+          <button type="button" data-wallpaper="desert" class="wp-btn py-2.5 px-3 rounded-xl border text-xs font-semibold transition text-center">Desert</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Sub-Sheet: Languages -->
+  <div id="settingsLanguagesSheet" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
+    <div class="sheet-slide-up bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="settings-sheet-eyebrow text-[10px] font-bold tracking-widest uppercase text-amber-500">SETTINGS</p>
+          <h3 id="lblSheetLangTitle" class="text-xl font-extrabold text-slate-900 mt-0.5">Languages</h3>
+          <p id="lblSetLangSub" class="text-xs text-slate-500 mt-0.5">Select the language you wish the app to be in.</p>
+        </div>
+        <button type="button" data-close-sheet="settingsLanguagesSheet" class="p-2 rounded-xl bg-slate-100 text-slate-600 hover:text-slate-900 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="space-y-2.5 pb-2">
+        <button id="langEnBtn" type="button" class="w-full px-4 py-3.5 rounded-2xl border text-sm font-semibold transition flex items-center justify-between">
+          <span class="flex items-center gap-3">
+            <span class="text-lg">🇬🇧</span>
+            <span>English</span>
+          </span>
+          <i data-lucide="check" class="w-4 h-4 lang-check-en hidden"></i>
+        </button>
+        <button id="langBnBtn" type="button" class="w-full px-4 py-3.5 rounded-2xl border text-sm font-semibold transition flex items-center justify-between">
+          <span class="flex items-center gap-3">
+            <span class="text-lg">🇧🇩</span>
+            <span>বাংলা</span>
+          </span>
+          <i data-lucide="check" class="w-4 h-4 lang-check-bn hidden"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Sub-Sheet: My Location -->
+  <div id="settingsLocationSheet" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
+    <div class="sheet-slide-up bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="settings-sheet-eyebrow text-[10px] font-bold tracking-widest uppercase text-amber-500">SETTINGS</p>
+          <h3 id="lblSheetLocationTitle" class="text-xl font-extrabold text-slate-900 mt-0.5">My Location</h3>
+          <p id="lblSetLocationSub" class="text-xs text-slate-500 mt-0.5">Auto-detect from phone GPS or enter manually</p>
+        </div>
+        <button type="button" data-close-sheet="settingsLocationSheet" class="p-2 rounded-xl bg-slate-100 text-slate-600 hover:text-slate-900 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <span id="lblAutoGpsLabel" class="text-xs font-semibold text-slate-800">Auto GPS Detection</span>
+        <button id="autoLocToggleBtn" type="button" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition">
+          <i data-lucide="locate-fixed" class="w-3.5 h-3.5 shrink-0"></i>
+          <span id="autoLocLabel">Auto Off</span>
+        </button>
+      </div>
+      <div class="flex items-center gap-2 w-full">
+        <input id="locationInput" type="text" placeholder="e.g. Rangpur" class="min-w-0 flex-1 px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        <button id="detectLocNowBtn" type="button" class="shrink-0 whitespace-nowrap px-3 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-1 transition" title="Use phone GPS">
+          <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+          <span id="lblDetectNow">GPS</span>
+        </button>
+        <button id="saveLocationBtn" type="button" class="shrink-0 whitespace-nowrap px-3.5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition">
+          Save
+        </button>
+      </div>
+      <p id="locStatusMsg" class="hidden text-[11px] text-emerald-700 font-medium"></p>
     </div>
   </div>
 
@@ -1407,8 +1906,10 @@
           daysUnit: 'days',
           consecutive: 'Consecutive',
           todayListTitle: "Today's 5 Waqt",
-          todayJamatTitle: 'Masjid Jamaat Times',
-          editMasjidTimes: 'Edit Jamaat Times',
+          todayTapHint: 'Tap a prayer to log or update status',
+          notLogged: 'not logged',
+          todayJamatTitle: 'Masjid Jamaat times',
+          editMasjidTimes: 'Edit Times',
           waqtLabel: 'Waqt',
           jamatLabel: 'Jamaat',
           filled: 'Logged',
@@ -1456,7 +1957,17 @@
           resetModalDesc: 'Are you sure? Previous challenge tracking will be gone and your heart will reset to 0/200.',
           resetModalCancel: 'Cancel',
           resetModalConfirm: 'Yes, Reset',
-          historyTitle: '7-Day Salah Log',
+          openCalendarBtn: 'Calendar',
+          calendarBack: 'Back',
+          calendarTitle: 'Calendar',
+          calendarSubtitle: 'Slide left for next month • Tap any day to log',
+          calendarFillHint: '1–5 Waqt fill',
+          calendarLegend5: '5/5',
+          calendarLegend34: '3–4',
+          calendarLegend12: '1–2',
+          calendarLegend0: '0',
+          calendarDayModalHint: 'Tap any prayer circle to log or unlog.',
+          historyTitle: 'Personal Tracker',
           historyDesc: "Tap any circle to log or update a day's Salah.",
           thDate: 'Date',
           today: 'Today',
@@ -1500,11 +2011,13 @@
           optJamaat: 'In Jamaat',
           optOntime: 'On Time',
           optLate: 'Late',
+          optExcused: 'Excused',
           postBack: 'Back',
           postCancel: 'Cancel',
           badgeJamaat: 'In Jamaat',
           badgeOntime: 'On Time',
           badgeLate: 'Late',
+          badgeExcused: 'Excused',
           installTitle: 'Use Like an App on Android',
           installSteps: [
             'Open this page in <strong>Google Chrome</strong> on your Android phone.',
@@ -1619,8 +2132,8 @@
           daysUnit: 'দিন',
           consecutive: 'টানা',
           todayListTitle: 'আজকের ৫ ওয়াক্ত',
-          todayJamatTitle: 'মসজিদে জামাতের সময়',
-          editMasjidTimes: 'জামাতের সময় ঠিক করুন',
+          todayJamatTitle: 'মসজিদে জামাতের সময়',
+          editMasjidTimes: 'সময় ঠিক করুন',
           waqtLabel: 'ওয়াক্ত',
           jamatLabel: 'জামাত',
           filled: 'আদায় হয়েছে',
@@ -1668,7 +2181,17 @@
           resetModalDesc: 'আপনি কি নিশ্চিত? আগের চ্যালেঞ্জের হিসাব মুছে যাবে এবং হৃদয় ০/২০০-তে ফিরে যাবে।',
           resetModalCancel: 'বাতিল',
           resetModalConfirm: 'হ্যাঁ, রিসেট করুন',
-          historyTitle: '৭ দিনের সালাহ লগ',
+          openCalendarBtn: 'ক্যালেন্ডার',
+          calendarBack: 'ফিরে যান',
+          calendarTitle: 'ক্যালেন্ডার',
+          calendarSubtitle: 'বামে স্লাইড করলে পরের মাস • লগ করতে দিনে ট্যাপ করুন',
+          calendarFillHint: '১–৫ ওয়াক্ত পূর্ণতা',
+          calendarLegend5: '৫/৫',
+          calendarLegend34: '৩–৪',
+          calendarLegend12: '১–২',
+          calendarLegend0: '০',
+          calendarDayModalHint: 'সালাহ লগ বা আনলগ করতে যেকোনো বৃত্তে ট্যাপ করুন।',
+          historyTitle: 'ব্যক্তিগত ট্র্যাকার',
           historyDesc: 'যেকোনো দিনের সালাহ যোগ বা পরিবর্তন করতে ট্যাপ করুন।',
           thDate: 'তারিখ',
           today: 'আজ',
@@ -1712,11 +2235,13 @@
           optJamaat: 'জামাতে',
           optOntime: 'সময়মতো',
           optLate: 'দেরিতে',
+          optExcused: 'ওজরগ্রস্থ',
           postBack: 'পেছনে যান',
           postCancel: 'বাতিল করুন',
           badgeJamaat: 'জামাতে',
           badgeOntime: 'সময়মতো',
           badgeLate: 'দেরিতে',
+          badgeExcused: 'ওজরগ্রস্থ',
           installTitle: 'অ্যান্ড্রয়েডে অ্যাপের মতো ব্যবহার করুন',
           installSteps: [
             'আপনার অ্যান্ড্রয়েড ফোনের <strong>Google Chrome</strong> ব্রাউজারে এই পেজটি খুলুন।',
@@ -1829,6 +2354,7 @@
         challenge40: { active: false, startDate: null, startMins: 0, baselineLogs: {}, missedNote: null, pendingMissedPopup: null },
         alertMode: 'sound',
         hasSeenWelcomeSetup: false,
+        gender: 'male',
         hasEditedMasjidTimes: false,
         preJamatAck: {},
         postJamatDismissed: {},
@@ -2105,7 +2631,10 @@
             if (val) {
               totalPrayed++;
               perPrayer[p.id]++;
-              if (val === 'jamaat') jamaatCount++;
+              if (val === 'excused') {
+                totalPrayed--;
+                perPrayer[p.id]--;
+              } else if (val === 'jamaat') jamaatCount++;
               else if (val === 'late') lateCount++;
               else ontimeCount++;
             }
@@ -2175,11 +2704,21 @@
         document.getElementById('lblPostDelayMins').textContent = tr.postDelayMins;
         document.getElementById('lblChimeStyle').textContent = tr.chimeStyle;
         const chimeMap = { soft: tr.chimeSoft, bell: tr.chimeBell, double: tr.chimeDouble, alarm: tr.chimeAlarm, masjid: tr.chimeMasjid, urgent: tr.chimeUrgent };
+        const gMaleBtn = document.getElementById('genderMaleBtn');
+        const gFemaleBtn = document.getElementById('genderFemaleBtn');
+        const gMaleChk = document.getElementById('genderMaleCheck');
+        const gFemaleChk = document.getElementById('genderFemaleCheck');
+        if (gMaleBtn && gFemaleBtn) {
+          const isFemale = state.gender === 'female';
+          gMaleBtn.className = `w-full py-3.5 px-4 rounded-2xl border text-sm font-semibold transition flex items-center justify-between gap-3 ${!isFemale ? 'bg-emerald-700 text-white border-emerald-600 shadow-sm' : 'bg-slate-100 text-slate-700 border-slate-200'}`;
+          gFemaleBtn.className = `w-full py-3.5 px-4 rounded-2xl border text-sm font-semibold transition flex items-center justify-between gap-3 ${isFemale ? 'bg-emerald-700 text-white border-emerald-600 shadow-sm' : 'bg-slate-100 text-slate-700 border-slate-200'}`;
+          if (gMaleChk) gMaleChk.classList.toggle('hidden', isFemale);
+          if (gFemaleChk) gFemaleChk.classList.toggle('hidden', !isFemale);
+        }
         document.querySelectorAll('.chime-btn').forEach(btn => {
           btn.textContent = chimeMap[btn.getAttribute('data-chime')] || btn.textContent;
         });
         document.getElementById('lblSettingsTitle').textContent = tr.settingsTitle;
-        document.getElementById('lblSettingsDesc').textContent = tr.settingsDesc;
         document.getElementById('lblSetLang').textContent = tr.setLang;
         document.getElementById('lblSetLangSub').textContent = tr.setLangSub;
         document.getElementById('lblSetTheme').textContent = tr.setTheme;
@@ -2231,6 +2770,8 @@
         document.getElementById('resetTimesBtn').textContent = tr.resetDefaults;
         document.getElementById('saveTimesStatus').textContent = tr.savedAuto;
         document.getElementById('lblHistoryTitle').textContent = tr.historyTitle;
+        const openCalLbl = document.getElementById('lblOpenCalendarBtn');
+        if (openCalLbl) openCalLbl.textContent = tr.openCalendarBtn;
         document.getElementById('lblHistoryDesc').textContent = tr.historyDesc;
         document.getElementById('thDate').textContent = tr.thDate;
         document.getElementById('thFajr').textContent = prayerName(state.prayers[0]);
@@ -2260,7 +2801,13 @@
         document.getElementById('lblOptJamaat').textContent = tr.optJamaat;
         document.getElementById('lblOptOntime').textContent = tr.optOntime;
         document.getElementById('lblOptLate').textContent = tr.optLate;
-        document.getElementById('postJamatBackBtn').textContent = tr.postBack;
+        document.querySelectorAll('.salah-checkin-eyebrow').forEach(el => { el.textContent = state.lang === 'bn' ? 'সালাহ লগ' : 'SALAH CHECK-IN'; });
+        const excBtn2 = document.getElementById('postJamatOptExcused');
+        if (excBtn2) {
+          excBtn2.classList.toggle('hidden', state.gender !== 'female');
+          const excLbl2 = document.getElementById('lblOptExcused');
+          if (excLbl2) excLbl2.textContent = tr.optExcused;
+        }
         document.getElementById('navToday').textContent = tr.navToday;
         document.getElementById('lblBackToHome').textContent = tr.backToHome;
         document.getElementById('navHistory').textContent = tr.navHistory;
@@ -2304,10 +2851,13 @@
           renderChallengeCard();
         }
         const currentWaqt = getCurrentWaqt(nowMins);
+        const tapHintEl = document.getElementById('lblTodayTapHint');
+        if (tapHintEl) tapHintEl.textContent = tr.todayTapHint;
+
         const prayerIcons = {
           fajr: 'sunrise',
           dhuhr: 'sun',
-          asr: 'sun',
+          asr: 'cloud-sun',
           maghrib: 'sunset',
           isha: 'moon-star'
         };
@@ -2331,36 +2881,51 @@
           const isPrayed = Boolean(todayLog[prayer.id]);
           const isActive = currentWaqt && currentWaqt.id === prayer.id;
           const mode = todayLog[prayer.id];
-          let modePill = '';
+
+          let statusText = tr.notLogged;
+          let statusCls = 'text-slate-400';
           if (isPrayed) {
-            const modeLabel = mode === 'jamaat' ? tr.badgeJamaat : mode === 'ontime' ? tr.badgeOntime : mode === 'late' ? tr.badgeLate : tr.badgePrayed;
-            const modeCls = mode === 'late' ? 'mode-late-badge' : mode === 'ontime' ? 'mode-ontime-badge' : 'mode-jamaat-badge';
-            modePill = `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${modeCls}">${modeLabel}</span>`;
+            statusText = mode === 'jamaat' ? tr.badgeJamaat : mode === 'ontime' ? tr.badgeOntime : mode === 'late' ? tr.badgeLate : mode === 'excused' ? tr.badgeExcused : tr.badgePrayed;
+            statusCls = mode === 'late' ? 'text-amber-500 font-semibold' : mode === 'excused' ? 'text-pink-500 font-semibold' : mode === 'ontime' ? 'text-blue-500 font-semibold' : 'text-emerald-600 font-semibold';
           }
+
+          const iconWrapCls = isActive
+            ? 'bg-amber-400 text-slate-900 shadow-xs'
+            : 'bg-slate-100 text-slate-500';
 
           const circleCls = !isPrayed
             ? 'border-2 border-slate-300 text-transparent hover:border-emerald-600'
             : mode === 'late'
               ? 'mode-late-solid border-2'
-              : mode === 'ontime'
-                ? 'mode-ontime-solid border-2'
-                : 'mode-jamaat-solid border-2';
+              : mode === 'excused'
+                ? 'mode-excused-solid border-2'
+                : mode === 'ontime'
+                  ? 'mode-ontime-solid border-2'
+                  : 'mode-jamaat-solid border-2';
 
-          const iconCls = isActive ? 'text-amber-500 fill-amber-500' : 'text-slate-400';
+          const rowCls = isActive
+            ? 'active-waqt-row rounded-2xl bg-amber-500/12 border border-amber-500/25'
+            : 'rounded-2xl border border-transparent';
+
+          const timeCls = isActive ? 'font-bold text-amber-600' : 'font-semibold text-slate-700';
 
           return `
-            <div class="px-4 py-3 flex items-center justify-between gap-2 transition ${isActive ? 'active-waqt-row bg-emerald-50/90' : ''}">
+            <div class="w-full px-3 py-2.5 flex items-center justify-between gap-2.5 transition ${rowCls}">
               <div class="flex items-center gap-3 min-w-0">
-                <i data-lucide="${prayerIcons[prayer.id] || 'sun'}" class="w-5 h-5 shrink-0 ${iconCls}"></i>
-                <div class="flex items-center gap-1.5 flex-wrap min-w-0">
-                  <span class="text-sm ${isActive ? 'font-bold text-slate-900' : 'font-medium text-slate-700'}">${prayerName(prayer)}</span>
-                  <span class="text-xs text-slate-400">${prayer.arabic}</span>
-                  ${modePill}
+                <span class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition ${iconWrapCls}">
+                  <i data-lucide="${prayerIcons[prayer.id] || 'sun'}" class="w-4 h-4"></i>
+                </span>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-sm ${isActive ? 'font-bold text-slate-900' : 'font-semibold text-slate-800'}">${prayerName(prayer)}</span>
+                    <span class="text-[11px] text-slate-400">${prayer.arabic}</span>
+                  </div>
+                  <span class="text-[11px] block mt-0.5 ${statusCls}">${statusText}</span>
                 </div>
               </div>
-              <div class="flex items-center gap-3 shrink-0">
-                <span class="text-xs sm:text-sm tabular-nums ${isActive ? 'font-bold text-slate-900' : 'font-medium text-slate-600'}">${formatCompactTime(prayer.salatTime)} - ${formatCompactTime(getWaqtEndTime(prayer.id))}</span>
-                <button type="button" data-toggle-prayer="${prayer.id}" class="w-7 h-7 rounded-full flex items-center justify-center transition ${circleCls}" aria-label="${prayerName(prayer)}">
+              <div class="flex items-center gap-2.5 shrink-0">
+                <span class="text-xs sm:text-sm tabular-nums ${timeCls}">${formatCompactTime(prayer.salatTime)} - ${formatCompactTime(getWaqtEndTime(prayer.id))}</span>
+                <button type="button" data-toggle-prayer="${prayer.id}" class="w-7 h-7 rounded-full flex items-center justify-center transition active:scale-90 ${circleCls}" aria-label="${prayerName(prayer)}">
                   <i data-lucide="check" class="w-3.5 h-3.5 ${isPrayed ? '' : 'opacity-0'}"></i>
                 </button>
               </div>
@@ -2371,17 +2936,21 @@
         const jamatListEl = document.getElementById('todayJamatList');
         jamatListEl.innerHTML = state.prayers.map(prayer => {
           const isActive = currentWaqt && currentWaqt.id === prayer.id;
-          const iconCls = isActive ? 'text-amber-500 fill-amber-500' : 'text-slate-400';
+          const iconWrapCls = isActive ? 'bg-amber-400 text-slate-900 shadow-xs' : 'bg-slate-100 text-slate-500';
+          const rowCls = isActive ? 'active-waqt-row rounded-2xl bg-amber-500/12 border border-amber-500/25' : 'rounded-2xl border border-transparent';
+          const timeCls = isActive ? 'font-bold text-amber-600' : 'font-semibold text-slate-700';
           return `
-            <div class="px-4 py-3 flex items-center justify-between gap-2 transition ${isActive ? 'active-waqt-row bg-emerald-50/90' : ''}">
-              <div class="flex items-center gap-3 min-w-0">
-                <i data-lucide="${prayerIcons[prayer.id] || 'sun'}" class="w-5 h-5 shrink-0 ${iconCls}"></i>
+            <div class="px-3 py-2.5 flex items-center justify-between gap-3 transition ${rowCls}">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${iconWrapCls}">
+                  <i data-lucide="${prayerIcons[prayer.id] || 'sun'}" class="w-4 h-4"></i>
+                </span>
                 <div class="flex items-center gap-1.5 min-w-0">
-                  <span class="text-sm ${isActive ? 'font-bold text-slate-900' : 'font-medium text-slate-700'}">${prayerName(prayer)}</span>
-                  <span class="text-xs text-slate-400">${prayer.arabic}</span>
+                  <span class="text-sm ${isActive ? 'font-bold text-slate-900' : 'font-semibold text-slate-800'}">${prayerName(prayer)}</span>
+                  <span class="text-[11px] text-slate-400">${prayer.arabic}</span>
                 </div>
               </div>
-              <span class="text-xs sm:text-sm tabular-nums ${isActive ? 'font-bold text-emerald-700' : 'font-semibold text-slate-700'}">${format12Hour(prayer.jamatTime)}</span>
+              <span class="text-xs sm:text-sm tabular-nums shrink-0 ${timeCls}">${format12Hour(prayer.jamatTime)}</span>
             </div>
           `;
         }).join('');
@@ -2577,11 +3146,13 @@
             if (i === 0 && idx < startWaqtIdx) return;
             if (startWaqtIdx > 0 && i === 40 && idx > endWaqtIdx) return;
             const hasEnded = dk < todayKey;
-            const isPrayed = Boolean(dayLog[p.id]) && !baseDay[p.id];
-            if (hasEnded && !isPrayed) {
+            const val = dayLog[p.id];
+            const isCovered = Boolean(val) && !baseDay[p.id];
+            const isCounted = isCovered && val !== 'excused';
+            if (hasEnded && !isCovered) {
               missedAny = true;
             }
-            if (isPrayed) {
+            if (isCounted) {
               done++;
             }
           });
@@ -2656,46 +3227,73 @@
         const tr = t();
         const tbody = document.getElementById('historyTableBody');
         const rows = [];
-        let weekTotal = 0;
+        let totalLogged = 0;
+        const daysCount = 7;
+        const locale = state.lang === 'bn' ? 'bn-BD' : 'en-US';
+        const startD = new Date();
+        startD.setDate(startD.getDate() - (daysCount - 1));
+        const endD = new Date();
+        const rangeEl = document.getElementById('thDate');
+        if (rangeEl) {
+          const sStr = startD.toLocaleDateString(locale, { month: 'short', day: 'numeric' });
+          const eStr = endD.toLocaleDateString(locale, { month: 'short', day: 'numeric' });
+          rangeEl.textContent = `${sStr} - ${eStr}`;
+        }
 
-        for (let i = 0; i < 7; i++) {
+        for (let i = 0; i < daysCount; i++) {
           const d = new Date();
           d.setDate(d.getDate() - i);
           const dateKey = getDateKey(d);
           const dayLog = state.logs[dateKey] || {};
-          const locale = state.lang === 'bn' ? 'bn-BD' : undefined;
-          const label = i === 0 ? tr.today : i === 1 ? tr.yesterday : d.toLocaleDateString(locale, { weekday: 'short', month: 'short', day: 'numeric' });
+
+          const weekdayStr = d.toLocaleDateString(locale, { weekday: 'short' });
+          const dayNumStr = toBnDigits(d.getDate());
+          const monthStr = d.toLocaleDateString(locale, { month: 'short' });
+
+          const dateCol = i === 0
+            ? `<span class="text-xs font-bold text-blue-600">${tr.today}</span>`
+            : `<div class="leading-tight">
+                 <span class="block text-[10px] font-medium text-slate-400">${weekdayStr}</span>
+                 <span class="block text-sm font-extrabold text-slate-900 my-0.5">${dayNumStr}</span>
+                 <span class="block text-[10px] font-semibold text-slate-500">${monthStr}</span>
+               </div>`;
 
           const cells = state.prayers.map(p => {
             const val = dayLog[p.id];
             const filled = Boolean(val);
-            if (filled) weekTotal++;
+            if (filled) totalLogged++;
             const dotCls = !filled
-              ? 'bg-slate-100 hover:bg-slate-200 text-slate-400'
+              ? 'border-2 border-slate-400/60 bg-transparent hover:border-emerald-500'
               : val === 'late'
-                ? 'mode-late-solid'
-                : val === 'ontime'
-                  ? 'mode-ontime-solid'
-                  : 'mode-jamaat-solid';
+                ? 'mode-late-solid border-2 border-transparent'
+                : val === 'excused'
+                  ? 'mode-excused-solid border-2 border-transparent'
+                  : val === 'ontime'
+                    ? 'mode-ontime-solid border-2 border-transparent'
+                    : 'mode-jamaat-solid border-2 border-transparent';
             return `
-              <td class="py-2.5 text-center">
-                <button type="button" data-hist-date="${dateKey}" data-hist-prayer="${p.id}" class="w-7 h-7 rounded-full inline-flex items-center justify-center transition ${dotCls}" title="${prayerName(p)} (${dateKey})">
-                  <i data-lucide="${filled ? 'check' : 'minus'}" class="w-3.5 h-3.5"></i>
+              <div class="flex justify-center">
+                <button type="button" data-hist-date="${dateKey}" data-hist-prayer="${p.id}" class="w-9 h-9 rounded-full inline-flex items-center justify-center transition-transform active:scale-90 ${dotCls}" title="${prayerName(p)} (${dateKey})">
+                  ${filled ? '<i data-lucide="check" class="w-4 h-4"></i>' : ''}
                 </button>
-              </td>
+              </div>
             `;
           }).join('');
 
+          const rowCls = i === 0
+            ? 'grid grid-cols-[58px_repeat(5,1fr)] items-center py-2.5 px-2 rounded-2xl bg-slate-100'
+            : 'grid grid-cols-[58px_repeat(5,1fr)] items-center py-2.5 px-2';
+
           rows.push(`
-            <tr>
-              <td class="py-2.5 pr-2 font-medium text-slate-700 whitespace-nowrap">${label}</td>
+            <div class="${rowCls}">
+              <div>${dateCol}</div>
               ${cells}
-            </tr>
+            </div>
           `);
         }
 
         tbody.innerHTML = rows.join('');
-        document.getElementById('historyWeekCount').textContent = `${toBnDigits(weekTotal)} / ${toBnDigits(35)}`;
+        document.getElementById('historyWeekCount').textContent = `${toBnDigits(totalLogged)} / ${toBnDigits(daysCount * 5)}`;
 
         tbody.querySelectorAll('[data-hist-date]').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -2734,6 +3332,171 @@
 
         renderChallengeCard();
         lucide.createIcons();
+      }
+
+      let calendarYear = new Date().getFullYear();
+      let calendarMonth = new Date().getMonth();
+      let activeCalDayKey = null;
+
+      function openCalDayModal(dateKey) {
+        activeCalDayKey = dateKey;
+        const modal = document.getElementById('calDayModal');
+        const tr = t();
+        const isBn = state.lang === 'bn';
+        const isToday = dateKey === getDateKey();
+        const [y, m, d] = dateKey.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        const locale = isBn ? 'bn-BD' : 'en-US';
+        document.getElementById('calDayModalTitle').textContent = dt.toLocaleDateString(locale, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+        document.getElementById('calDayModalHint').textContent = isToday
+          ? tr.calendarDayModalHint
+          : (isBn ? 'আগের দিনের সালাহ পরিবর্তন করা যাবে না। শুধুমাত্র আজকের দিন লগ করা যাবে।' : 'Previous days cannot be edited. Only today can be logged.');
+        const dayLog = state.logs[dateKey] || {};
+        const wrap = document.getElementById('calDayModalPrayers');
+        wrap.innerHTML = state.prayers.map(p => {
+          const val = dayLog[p.id];
+          const filled = Boolean(val);
+          const dotCls = !filled
+            ? `border-2 border-slate-400/60 bg-transparent ${isToday ? 'hover:border-emerald-500' : 'opacity-60'}`
+            : val === 'late'
+              ? 'mode-late-solid border-2 border-transparent'
+              : val === 'excused'
+                ? 'mode-excused-solid border-2 border-transparent'
+                : val === 'ontime'
+                  ? 'mode-ontime-solid border-2 border-transparent'
+                  : 'mode-jamaat-solid border-2 border-transparent';
+          return `
+            <div class="flex flex-col items-center gap-1.5">
+              <button type="button" data-cal-prayer="${p.id}" ${isToday ? '' : 'disabled'} class="w-10 h-10 rounded-full inline-flex items-center justify-center ${isToday ? 'transition-transform active:scale-90' : 'cursor-default'} ${dotCls}">
+                ${filled ? '<i data-lucide="check" class="w-4 h-4"></i>' : ''}
+              </button>
+              <span class="text-[11px] font-semibold text-slate-600 text-center">${prayerName(p)}</span>
+            </div>
+          `;
+        }).join('');
+        if (isToday) {
+          wrap.querySelectorAll('[data-cal-prayer]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const pId = btn.getAttribute('data-cal-prayer');
+              const curLog = state.logs[dateKey] || {};
+              if (curLog[pId]) {
+                toggleSalat(dateKey, pId, false);
+                openCalDayModal(dateKey);
+                if (activeTab === 'calendar') renderCalendarPage();
+              } else {
+                const prayer = state.prayers.find(p => p.id === pId);
+                modal.classList.add('hidden');
+                if (prayer) openHowPrayedModal(prayer, dateKey);
+              }
+            });
+          });
+        }
+        modal.classList.remove('hidden');
+        lucide.createIcons();
+      }
+
+      function stepCalendarMonth(delta, slideFrom = null) {
+        calendarMonth += delta;
+        if (calendarMonth > 11) {
+          calendarMonth = 0;
+          calendarYear++;
+        } else if (calendarMonth < 0) {
+          calendarMonth = 11;
+          calendarYear--;
+        }
+        renderCalendarPage(slideFrom);
+      }
+
+      function renderCalendarPage(slideFrom = null) {
+        const tr = t();
+        const locale = state.lang === 'bn' ? 'bn-BD' : 'en-US';
+        document.getElementById('lblCalendarBack').textContent = tr.calendarBack;
+        document.getElementById('lblCalendarSubtitle').textContent = tr.calendarSubtitle;
+        document.getElementById('lblCalLegendJamaat').textContent = tr.optJamaat;
+        document.getElementById('lblCalLegendOntime').textContent = tr.optOntime;
+        document.getElementById('lblCalLegendLate').textContent = tr.optLate;
+        document.getElementById('lblCalLegendFillHint').textContent = tr.calendarFillHint;
+
+        const firstDay = new Date(calendarYear, calendarMonth, 1);
+        const daysInMonth = new Date(calendarYear, calendarMonth + 1, 0).getDate();
+        const startWeekday = firstDay.getDay();
+        const monthLabel = firstDay.toLocaleDateString(locale, { month: 'long' });
+        document.getElementById('calMonthYearLabel').textContent = `${monthLabel} ${toBnDigits(calendarYear)}`;
+
+        const weekdayLabels = [];
+        for (let w = 0; w < 7; w++) {
+          const ref = new Date(2023, 0, 1 + w);
+          weekdayLabels.push(ref.toLocaleDateString(locale, { weekday: 'short' }));
+        }
+        document.getElementById('calWeekdayHeader').innerHTML = weekdayLabels.map(l => `<span>${l}</span>`).join('');
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const todayKey = getDateKey(today);
+
+        const sliceColors = {
+          jamaat: '#059669',
+          ontime: '#2563eb',
+          late: '#f59e0b',
+          excused: '#ec4899'
+        };
+
+        let monthLogged = 0;
+        let cellsHtml = '';
+        for (let blank = 0; blank < startWeekday; blank++) {
+          cellsHtml += '<div></div>';
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dt = new Date(calendarYear, calendarMonth, d);
+          const dKey = getDateKey(dt);
+          const dayLog = state.logs[dKey] || {};
+          const loggedSlices = [];
+          state.prayers.forEach(p => {
+            const val = dayLog[p.id];
+            if (val) {
+              monthLogged++;
+              const color = sliceColors[val] || sliceColors.jamaat;
+              loggedSlices.push(`<span class="cal-day-slice" style="background:${color};"></span>`);
+            }
+          });
+          const count = loggedSlices.length;
+          const isFuture = dt > today;
+          const isToday = dKey === todayKey;
+          const textCls = count >= 3 ? 'text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.45)]' : 'text-slate-700';
+          const futureCls = isFuture && count === 0 ? 'cal-future' : '';
+          const todayDot = isToday
+            ? '<span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1"></span>'
+            : '<span class="w-1.5 h-1.5 rounded-full bg-transparent mt-1"></span>';
+
+          cellsHtml += `
+            <div class="flex flex-col items-center">
+              <button type="button" data-cal-day="${dKey}" ${isFuture ? 'disabled' : ''} class="cal-day-box w-full ${futureCls}" title="${dKey}: ${count}/5">
+                <span class="cal-day-fill">${loggedSlices.join('')}</span>
+                <span class="relative z-10 ${textCls}">${toBnDigits(d)}</span>
+              </button>
+              ${todayDot}
+            </div>
+          `;
+        }
+
+        const grid = document.getElementById('calSingleMonthGrid');
+        grid.innerHTML = cellsHtml;
+        document.getElementById('calMonthSummary').textContent = `${toBnDigits(monthLogged)} / ${toBnDigits(daysInMonth * 5)}`;
+
+        if (slideFrom) {
+          grid.classList.remove('tab-slide-right', 'tab-slide-left');
+          void grid.offsetWidth;
+          grid.classList.add(slideFrom === 'right' ? 'tab-slide-right' : 'tab-slide-left');
+        }
+
+        grid.querySelectorAll('[data-cal-day]:not([disabled])').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const dk = btn.getAttribute('data-cal-day');
+            if (dk === todayKey) {
+              openCalDayModal(dk);
+            }
+          });
+        });
       }
 
       function getCurrentWaqt(nowMins) {
@@ -2982,7 +3745,12 @@
         document.getElementById('postJamatStep2').classList.remove('hidden');
         document.getElementById('postJamatHowTitle').textContent = tr.postHowTitle(pName);
         document.getElementById('postJamatHowDesc').textContent = tr.postHowDesc;
-        document.getElementById('postJamatBackBtn').textContent = tr.postCancel;
+        const excBtn = document.getElementById('postJamatOptExcused');
+        if (excBtn) {
+          excBtn.classList.toggle('hidden', state.gender !== 'female');
+          const excLbl = document.getElementById('lblOptExcused');
+          if (excLbl) excLbl.textContent = tr.optExcused;
+        }
         document.getElementById('postJamatModal').classList.remove('hidden');
         lucide.createIcons();
       }
@@ -2993,7 +3761,6 @@
         activePostJamatPrayer = prayer;
         activePostJamatDateKey = getDateKey();
         postModalDirectMode = false;
-        document.getElementById('postJamatBackBtn').textContent = tr.postBack;
         document.getElementById('postJamatStep1').classList.remove('hidden');
         document.getElementById('postJamatStep2').classList.add('hidden');
         document.getElementById('postJamatTitle').textContent = tr.postTitle(pName);
@@ -3075,13 +3842,45 @@
           const sz = btn.getAttribute('data-font-size');
           const active = sz === (state.fontSize || 'md');
           btn.textContent = fsLabels[sz] || sz;
-          btn.className = `font-size-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition ${active ? 'bg-emerald-700 text-white shadow-sm' : 'text-slate-600'}`;
+          btn.className = `font-size-btn py-2.5 px-3 rounded-xl border text-xs font-semibold transition text-center ${active ? 'bg-emerald-700 text-white border-emerald-600 shadow-sm' : 'bg-slate-100 text-slate-700 border-slate-200'}`;
+        });
+
+        const isBnSet = state.lang === 'bn';
+        const setMap = [
+          ['lblSetRowTimes', isBnSet ? 'সালাহর সময়' : 'Prayer Times'],
+          ['lblSetRowNotif', isBnSet ? 'নোটিফিকেশন ও অ্যালার্ম' : 'Notifications & Alarms'],
+          ['lblSetRowAppearance', isBnSet ? 'অ্যাপিয়ারেন্স' : 'Appearance'],
+          ['lblSetRowAppearanceSub', isBnSet ? 'লেখার আকার, থিম ও ওয়ালপেপার' : 'Text size, themes & wallpaper'],
+          ['setRowLangBadge', isBnSet ? 'বাংলা' : 'English'],
+          ['lblSetGender', isBnSet ? 'লিঙ্গ' : 'Gender'],
+          ['setRowGenderBadge', (state.gender === 'female') ? (isBnSet ? 'মহিলা' : 'Female') : (isBnSet ? 'পুরুষ' : 'Male')],
+          ['lblSheetGenderTitle', isBnSet ? 'লিঙ্গ' : 'Gender'],
+          ['lblSheetNotifTitle', isBnSet ? 'নোটিফিকেশন ও অ্যালার্ম' : 'Notifications & Alarms'],
+          ['lblSheetNotifSub', isBnSet ? 'অ্যালার্মের শব্দ ও টেস্ট অ্যালার্ম কাস্টমাইজ করুন।' : 'Customize alarm sound and test your alarms.'],
+          ['lblSheetGenderSub', isBnSet ? 'আপনার পছন্দ অনুযায়ী নির্বাচন করুন।' : 'Select your gender preference.'],
+          ['lblGenderMale', isBnSet ? 'পুরুষ' : 'Male'],
+          ['lblGenderFemale', isBnSet ? 'মহিলা' : 'Female'],
+          ['setRowLocBadge', state.locationName || (isBnSet ? 'রংপুর' : 'Rangpur')],
+          ['lblSheetAppearanceTitle', isBnSet ? 'অ্যাপিয়ারেন্স' : 'Appearance'],
+          ['lblSheetAppearanceSub', isBnSet ? 'লেখার আকার, অ্যাপ থিম ও হোম ওয়ালপেপার পরিবর্তন করুন।' : 'Customize text size, app theme, and home wallpaper.'],
+          ['lblSheetLangTitle', isBnSet ? 'ভাষা' : 'Languages'],
+          ['lblSheetLocationTitle', isBnSet ? 'আমার লোকেশন' : 'My Location'],
+          ['lblAutoGpsLabel', isBnSet ? 'অটো জিপিএস' : 'Auto GPS Detection']
+        ];
+        setMap.forEach(([id, txt]) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = txt;
+        });
+        document.querySelectorAll('.settings-sheet-eyebrow').forEach(el => {
+          el.textContent = isBnSet ? 'সেটিংস' : 'SETTINGS';
         });
 
         const enBtn = document.getElementById('langEnBtn');
         const bnBtn = document.getElementById('langBnBtn');
-        enBtn.className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.lang === 'en' ? 'bg-emerald-700 text-white shadow-sm' : 'text-slate-600'}`;
-        bnBtn.className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.lang === 'bn' ? 'bg-emerald-700 text-white shadow-sm' : 'text-slate-600'}`;
+        enBtn.className = `w-full px-4 py-3.5 rounded-2xl border-2 text-sm font-semibold transition flex items-center justify-between ${state.lang === 'en' ? 'border-amber-400 bg-slate-100 text-slate-900 shadow-sm' : 'border-slate-200 bg-slate-50 text-slate-700'}`;
+        bnBtn.className = `w-full px-4 py-3.5 rounded-2xl border-2 text-sm font-semibold transition flex items-center justify-between ${state.lang === 'bn' ? 'border-amber-400 bg-slate-100 text-slate-900 shadow-sm' : 'border-slate-200 bg-slate-50 text-slate-700'}`;
+        document.querySelectorAll('.lang-check-en').forEach(el => el.classList.toggle('hidden', state.lang !== 'en'));
+        document.querySelectorAll('.lang-check-bn').forEach(el => el.classList.toggle('hidden', state.lang !== 'bn'));
 
         updateSoundUI();
 
@@ -3091,12 +3890,16 @@
         autoLbl.textContent = state.autoLocation ? tr.autoLocOn : tr.autoLocOff;
 
         const preBtn = document.getElementById('preJamatToggleBtn');
-        preBtn.className = `px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition ${state.preJamatEnabled ? 'bg-emerald-700 text-white border-emerald-600' : 'bg-slate-100 text-slate-700 border-slate-200'}`;
-        preBtn.textContent = state.preJamatEnabled ? tr.darkOn : tr.darkOff;
+        preBtn.setAttribute('aria-checked', String(!!state.preJamatEnabled));
+        preBtn.className = `relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus:outline-none ${state.preJamatEnabled ? 'bg-emerald-600' : 'bg-slate-300'}`;
+        const preKnob = preBtn.querySelector('.toggle-knob');
+        if (preKnob) preKnob.className = `toggle-knob inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${state.preJamatEnabled ? 'translate-x-6' : 'translate-x-1'}`;
 
         const postBtn = document.getElementById('postJamatToggleBtn');
-        postBtn.className = `px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition ${state.postJamatEnabled ? 'bg-emerald-700 text-white border-emerald-600' : 'bg-slate-100 text-slate-700 border-slate-200'}`;
-        postBtn.textContent = state.postJamatEnabled ? tr.darkOn : tr.darkOff;
+        postBtn.setAttribute('aria-checked', String(!!state.postJamatEnabled));
+        postBtn.className = `relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus:outline-none ${state.postJamatEnabled ? 'bg-emerald-600' : 'bg-slate-300'}`;
+        const postKnob = postBtn.querySelector('.toggle-knob');
+        if (postKnob) postKnob.className = `toggle-knob inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${state.postJamatEnabled ? 'translate-x-6' : 'translate-x-1'}`;
 
         document.getElementById('remStartInput').value = state.preJamatStartMins;
         document.getElementById('remIntervalInput').value = state.preJamatIntervalMins;
@@ -3114,8 +3917,8 @@
         const TAB_ORDER = ['today', 'reminder', 'history', 'settings'];
         const prevTab = activeTab;
         if (!slideDir && prevTab !== tabName) {
-          const oldIdx = prevTab === 'times' ? 0 : TAB_ORDER.indexOf(prevTab);
-          const newIdx = tabName === 'times' ? 1 : TAB_ORDER.indexOf(tabName);
+          const oldIdx = prevTab === 'times' ? 0 : (prevTab === 'calendar' ? 3 : TAB_ORDER.indexOf(prevTab));
+          const newIdx = tabName === 'times' ? 1 : (tabName === 'calendar' ? 3 : TAB_ORDER.indexOf(tabName));
           if (oldIdx !== -1 && newIdx !== -1 && oldIdx !== newIdx) {
             slideDir = newIdx > oldIdx ? 'right' : 'left';
           }
@@ -3123,7 +3926,7 @@
         activeTab = tabName;
         const hero = document.getElementById('heroHeader');
         const spacer = document.getElementById('heroSpacer');
-        if (tabName === 'settings') {
+        if (tabName === 'settings' || tabName === 'times') {
           if (heroAnimRaf) cancelAnimationFrame(heroAnimRaf);
           hero.classList.add('hidden');
           spacer.style.height = '0px';
@@ -3140,7 +3943,7 @@
             animateHeroTo(1, 300);
           }
         }
-        ['today', 'reminder', 'times', 'history', 'settings'].forEach(tName => {
+        ['today', 'reminder', 'times', 'history', 'calendar', 'settings'].forEach(tName => {
           const el = document.getElementById(`tab-${tName}`);
           el.style.transform = '';
           el.style.transition = '';
@@ -3165,6 +3968,7 @@
         renderToday();
         renderTimesEditor();
         renderHistory();
+        if (activeTab === 'calendar') renderCalendarPage();
         updateSoundUI();
         updateSettingsUI();
         tickEngine();
@@ -3172,6 +3976,54 @@
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      
+      document.getElementById('openCalendarBtn').addEventListener('click', () => {
+        const now = new Date();
+        calendarYear = now.getFullYear();
+        calendarMonth = now.getMonth();
+        switchTab('calendar', 'right');
+      });
+      document.getElementById('backToHistoryFromCalBtn').addEventListener('click', () => {
+        switchTab('history', 'left');
+      });
+      document.getElementById('calPrevMonthBtn').addEventListener('click', () => {
+        stepCalendarMonth(-1, 'left');
+      });
+      document.getElementById('calNextMonthBtn').addEventListener('click', () => {
+        stepCalendarMonth(1, 'right');
+      });
+
+      (function initCalendarSwipe() {
+        const area = document.getElementById('calMonthSwipeArea');
+        if (!area) return;
+        let sx = 0, sy = 0, active = false;
+        area.addEventListener('touchstart', (e) => {
+          if (e.touches.length !== 1) return;
+          active = true;
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+        }, { passive: true });
+        area.addEventListener('touchend', (e) => {
+          if (!active || !e.changedTouches || e.changedTouches.length !== 1) return;
+          active = false;
+          const dx = e.changedTouches[0].clientX - sx;
+          const dy = e.changedTouches[0].clientY - sy;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+            if (dx < 0) {
+              stepCalendarMonth(1, 'right');
+            } else {
+              stepCalendarMonth(-1, 'left');
+            }
+          }
+        }, { passive: true });
+      })();
+      document.getElementById('closeCalDayModalBtn').addEventListener('click', () => {
+        document.getElementById('calDayModal').classList.add('hidden');
+      });
+      document.getElementById('calDayModal').addEventListener('click', (e) => {
+        if (e.target.id === 'calDayModal') e.currentTarget.classList.add('hidden');
       });
 
       document.getElementById('goToTimesBtn').addEventListener('click', () => {
@@ -3195,7 +4047,7 @@
 
         function shouldIgnore(target) {
           const hasOpenModal = !!document.querySelector('.fixed.inset-0.z-50:not(.hidden)');
-          const inInteractive = target && target.closest && target.closest('input, select, textarea, canvas');
+          const inInteractive = target && target.closest && target.closest('input, select, textarea, canvas, #calMonthSwipeArea');
           const ox = target && target.closest && target.closest('.overflow-x-auto');
           const canScrollX = ox && (ox.scrollWidth > ox.clientWidth + 4);
           return hasOpenModal || !!inInteractive || !!canScrollX;
@@ -3218,6 +4070,14 @@
           if (activeTab === 'times') {
             if (dx > 42) {
               switchTab('today', 'left');
+            } else {
+              resetActiveDrag();
+            }
+            return;
+          }
+          if (activeTab === 'calendar') {
+            if (dx > 42) {
+              switchTab('history', 'left');
             } else {
               resetActiveDrag();
             }
@@ -3259,7 +4119,7 @@
             if (cur) {
               const clamped = Math.max(-70, Math.min(70, dx * 0.35));
               cur.style.transition = 'none';
-              cur.style.transform = `translateX(${clamped}px)`;
+              cur.style.transform = `translate3d(${clamped}px, 0, 0)`;
             }
           }
         }, { passive: true });
@@ -3295,6 +4155,137 @@
         });
       })();
 
+      function openSettingsSheet(sheetId) {
+        const el = document.getElementById(sheetId);
+        if (!el) return;
+        el.classList.remove('hidden');
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+      }
+      function closeSettingsSheet(sheetId) {
+        const el = document.getElementById(sheetId);
+        if (el) el.classList.add('hidden');
+      }
+      document.getElementById('setRowTimesBtn').addEventListener('click', () => switchTab('times'));
+      document.getElementById('setRowNotifBtn').addEventListener('click', () => openSettingsSheet('settingsNotifSheet'));
+      document.getElementById('setRowAppearanceBtn').addEventListener('click', () => openSettingsSheet('settingsAppearanceSheet'));
+      
+      let hijriMonthOffset = 0;
+
+      function getHijriParts(dateObj) {
+        try {
+          const fmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' });
+          const parts = fmt.formatToParts(dateObj);
+          const day = parseInt(parts.find(p => p.type === 'day')?.value || '1', 10);
+          const month = parseInt(parts.find(p => p.type === 'month')?.value || '1', 10);
+          const year = parseInt((parts.find(p => p.type === 'year')?.value || '1448').replace(/\D/g, ''), 10);
+          const monthName = new Intl.DateTimeFormat(state.lang === 'bn' ? 'bn-BD-u-ca-islamic-umalqura' : 'en-u-ca-islamic-umalqura', { month: 'long' }).format(dateObj);
+          return { day, month, year, monthName };
+        } catch (e) {
+          return { day: dateObj.getDate(), month: dateObj.getMonth() + 1, year: 1448, monthName: 'Hijri' };
+        }
+      }
+
+      function renderHijriCalendarModal() {
+        const isBn = state.lang === 'bn';
+        const locale = isBn ? 'bn-BD' : 'en-US';
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const todayH = getHijriParts(today);
+
+        // Find approximate anchor date for target Hijri month offset
+        const anchor = new Date(today);
+        anchor.setDate(anchor.getDate() + hijriMonthOffset * 29.53);
+        const targetH = getHijriParts(anchor);
+
+        // Scan backwards & forwards around anchor to collect all Gregorian days belonging to targetH.month & targetH.year
+        const daysList = [];
+        const scanStart = new Date(anchor);
+        scanStart.setDate(scanStart.getDate() - 35);
+        for (let i = 0; i < 70; i++) {
+          const d = new Date(scanStart);
+          d.setDate(scanStart.getDate() + i);
+          const hp = getHijriParts(d);
+          if (hp.month === targetH.month && hp.year === targetH.year) {
+            daysList.push({ greg: d, h: hp });
+          }
+        }
+
+        document.getElementById('lblHijriCalEyebrow').textContent = isBn ? 'হিজরি ক্যালেন্ডার' : 'HIJRI CALENDAR';
+        document.getElementById('hijriCalMonthTitle').textContent = `${targetH.monthName} ${toBnDigits(targetH.year)} ${isBn ? 'হিজরি' : 'AH'}`;
+        document.getElementById('hijriCalTodaySub').textContent = `${isBn ? 'আজ' : 'Today'}: ${toBnDigits(todayH.day)} ${todayH.monthName} ${toBnDigits(todayH.year)} ${isBn ? 'হিজরি' : 'AH'}`;
+
+        if (daysList.length > 0) {
+          const firstG = daysList[0].greg.toLocaleDateString(locale, { month: 'short', day: 'numeric' });
+          const lastG = daysList[daysList.length - 1].greg.toLocaleDateString(locale, { month: 'short', day: 'numeric', year: 'numeric' });
+          document.getElementById('hijriCalGregRange').textContent = `${firstG} – ${lastG}`;
+        }
+
+        const wdLabels = [];
+        for (let w = 0; w < 7; w++) {
+          wdLabels.push(new Date(2023, 0, 1 + w).toLocaleDateString(locale, { weekday: 'short' }));
+        }
+        document.getElementById('hijriCalWeekdays').innerHTML = wdLabels.map(l => `<span>${l}</span>`).join('');
+
+        let cells = '';
+        if (daysList.length > 0) {
+          const startWd = daysList[0].greg.getDay();
+          for (let b = 0; b < startWd; b++) cells += '<div></div>';
+          daysList.forEach(({ greg, h }) => {
+            const isToday = greg.getTime() === today.getTime();
+            const gDay = greg.getDate();
+            cells += `
+              <div class="aspect-square rounded-xl border ${isToday ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-slate-50 border-slate-200/80 text-slate-800'} flex flex-col items-center justify-center leading-tight">
+                <span class="text-xs font-extrabold">${toBnDigits(h.day)}</span>
+                <span class="text-[9px] ${isToday ? 'text-emerald-100' : 'text-slate-400'}">${toBnDigits(gDay)}</span>
+              </div>
+            `;
+          });
+        }
+        document.getElementById('hijriCalGrid').innerHTML = cells;
+      }
+
+      document.getElementById('heroDateTrigger').addEventListener('click', () => {
+        hijriMonthOffset = 0;
+        renderHijriCalendarModal();
+        document.getElementById('hijriCalendarModal').classList.remove('hidden');
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+      });
+      document.getElementById('closeHijriCalBtn').addEventListener('click', () => {
+        document.getElementById('hijriCalendarModal').classList.add('hidden');
+      });
+      document.getElementById('hijriCalendarModal').addEventListener('click', (e) => {
+        if (e.target.id === 'hijriCalendarModal') e.currentTarget.classList.add('hidden');
+      });
+      document.getElementById('hijriPrevMonthBtn').addEventListener('click', () => {
+        hijriMonthOffset--;
+        renderHijriCalendarModal();
+      });
+      document.getElementById('hijriNextMonthBtn').addEventListener('click', () => {
+        hijriMonthOffset++;
+        renderHijriCalendarModal();
+      });
+      document.getElementById('heroLocationTrigger').addEventListener('click', () => {
+        openSettingsSheet('settingsLocationSheet');
+      });
+      document.getElementById('bannerLocationTrigger').addEventListener('click', () => {
+        openSettingsSheet('settingsLocationSheet');
+      });
+
+      document.getElementById('setRowLangBtn').addEventListener('click', () => openSettingsSheet('settingsLanguagesSheet'));
+      document.getElementById('setRowGenderBtn').addEventListener('click', () => openSettingsSheet('settingsGenderSheet'));
+      document.getElementById('setRowLocationBtn').addEventListener('click', () => openSettingsSheet('settingsLocationSheet'));
+      document.querySelectorAll('[data-close-sheet]').forEach(btn => {
+        btn.addEventListener('click', () => closeSettingsSheet(btn.getAttribute('data-close-sheet')));
+      });
+      ['settingsNotifSheet', 'settingsAppearanceSheet', 'settingsLanguagesSheet', 'settingsGenderSheet', 'settingsLocationSheet'].forEach(id => {
+        const backdrop = document.getElementById(id);
+        if (backdrop) {
+          backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) closeSettingsSheet(id);
+          });
+        }
+      });
+
       document.getElementById('langEnBtn').addEventListener('click', () => {
         state.lang = 'en';
         saveState();
@@ -3303,6 +4294,18 @@
 
       document.getElementById('langBnBtn').addEventListener('click', () => {
         state.lang = 'bn';
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('genderMaleBtn').addEventListener('click', () => {
+        state.gender = 'male';
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('genderFemaleBtn').addEventListener('click', () => {
+        state.gender = 'female';
         saveState();
         renderAll();
       });
@@ -3501,20 +4504,22 @@
         lucide.createIcons();
       });
 
-      document.getElementById('postJamatBackBtn').addEventListener('click', () => {
-        if (postModalDirectMode) {
-          activePostJamatPrayer = null;
-          postModalDirectMode = false;
-          document.getElementById('postJamatModal').classList.add('hidden');
-        } else {
-          document.getElementById('postJamatStep2').classList.add('hidden');
-          document.getElementById('postJamatStep1').classList.remove('hidden');
-        }
+      function closePostJamatModal() {
+        activePostJamatPrayer = null;
+        activePostJamatDateKey = null;
+        postModalDirectMode = false;
+        document.getElementById('postJamatModal').classList.add('hidden');
+      }
+      document.getElementById('closePostJamatStep1Btn').addEventListener('click', closePostJamatModal);
+      document.getElementById('closePostJamatStep2Btn').addEventListener('click', closePostJamatModal);
+      document.getElementById('postJamatModal').addEventListener('click', (e) => {
+        if (e.target.id === 'postJamatModal') closePostJamatModal();
       });
 
       document.getElementById('postJamatOptJamaat').addEventListener('click', () => completePostJamatWithMode('jamaat'));
       document.getElementById('postJamatOptOntime').addEventListener('click', () => completePostJamatWithMode('ontime'));
       document.getElementById('postJamatOptLate').addEventListener('click', () => completePostJamatWithMode('late'));
+      document.getElementById('postJamatOptExcused').addEventListener('click', () => completePostJamatWithMode('excused'));
 
       document.getElementById('postJamatNoBtn').addEventListener('click', () => {
         if (activePostJamatPrayer) {
@@ -3575,19 +4580,21 @@
             state.perWaqtPreJamat[p.id] = { enabled: true, startMins: state.preJamatStartMins || 15 };
           }
           const cfg = state.perWaqtPreJamat[p.id];
+          const globalOn = !!state.preJamatEnabled;
+          const isOn = globalOn && !!cfg.enabled;
           const pName = prayerName(p);
           const jTime = format12Hour(p.jamatTime);
           const row = document.createElement('div');
-          row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50';
+          row.className = `flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 ${globalOn ? '' : 'opacity-60'}`;
           row.innerHTML = `
             <div class="min-w-0 flex-1">
               <div class="text-xs font-semibold text-slate-800 truncate">${pName}</div>
               <div class="text-[11px] text-slate-500">${isBn ? 'জামাত' : 'Jamaat'}: ${jTime}</div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <input type="number" min="1" max="60" value="${cfg.startMins}" aria-label="${pName} minutes before" class="waqt-pre-input w-14 px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800 text-center focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              <input type="number" min="1" max="60" value="${cfg.startMins}" ${globalOn ? '' : 'disabled'} aria-label="${pName} minutes before" class="waqt-pre-input w-14 px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800 text-center focus:outline-none focus:ring-2 focus:ring-emerald-600" />
               <span class="text-[11px] text-slate-500">${isBn ? 'মি.' : 'm'}</span>
-              <button type="button" class="waqt-pre-toggle px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${cfg.enabled ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white text-slate-600 border-slate-300'}">${cfg.enabled ? (isBn ? 'চালু' : 'On') : (isBn ? 'বন্ধ' : 'Off')}</button>
+              <button type="button" role="switch" aria-checked="${isOn}" ${globalOn ? '' : 'disabled'} class="waqt-pre-toggle relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus:outline-none ${isOn ? 'bg-emerald-600' : 'bg-slate-300'} ${globalOn ? '' : 'cursor-not-allowed'}"><span class="inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${isOn ? 'translate-x-6' : 'translate-x-1'}"></span></button>
             </div>
           `;
           const inp = row.querySelector('.waqt-pre-input');
@@ -3607,13 +4614,10 @@
           });
           const btn = row.querySelector('.waqt-pre-toggle');
           btn.addEventListener('click', () => {
-            if (state.perWaqtPreJamat[p.id].enabled) {
-              openPreJamatOffConfirm(p.id);
-            } else {
-              state.perWaqtPreJamat[p.id].enabled = true;
-              saveState();
-              renderAll();
-            }
+            if (!state.preJamatEnabled) return;
+            state.perWaqtPreJamat[p.id].enabled = !state.perWaqtPreJamat[p.id].enabled;
+            saveState();
+            renderAll();
           });
           listEl.appendChild(row);
         });
@@ -3625,6 +4629,15 @@
           return;
         }
         state.preJamatEnabled = true;
+        if (state.perWaqtPreJamat) {
+          const anyOn = state.prayers.some(p => state.perWaqtPreJamat[p.id] && state.perWaqtPreJamat[p.id].enabled);
+          if (!anyOn) {
+            state.prayers.forEach(p => {
+              if (!state.perWaqtPreJamat[p.id]) state.perWaqtPreJamat[p.id] = { enabled: true, startMins: state.preJamatStartMins || 15 };
+              else state.perWaqtPreJamat[p.id].enabled = true;
+            });
+          }
+        }
         saveState();
         renderAll();
       });
@@ -3637,6 +4650,11 @@
       document.getElementById('confirmPreJamatOffBtn').addEventListener('click', () => {
         if (pendingPreOffTarget === 'global' || !pendingPreOffTarget) {
           state.preJamatEnabled = false;
+          if (!state.perWaqtPreJamat) state.perWaqtPreJamat = {};
+          state.prayers.forEach(p => {
+            if (!state.perWaqtPreJamat[p.id]) state.perWaqtPreJamat[p.id] = { enabled: false, startMins: state.preJamatStartMins || 15 };
+            else state.perWaqtPreJamat[p.id].enabled = false;
+          });
         } else if (state.perWaqtPreJamat && state.perWaqtPreJamat[pendingPreOffTarget]) {
           state.perWaqtPreJamat[pendingPreOffTarget].enabled = false;
         }
@@ -3795,15 +4813,15 @@
         wheel.style.width = `${size}px`;
         wheel.style.height = `${size}px`;
         wheel.style.left = `${50 * (1 - p)}%`;
-        wheel.style.transform = `translateX(${-50 * (1 - p)}%)`;
+        wheel.style.transform = `translate3d(${-50 * (1 - p)}%, 0, 0)`;
 
         // 4. Cross-fade inner wheel text -> side banner info
         innerTxt.style.opacity = String(Math.max(0, 1 - p * 2.5));
-        innerTxt.style.transform = `scale(${1 - 0.25 * p})`;
+        innerTxt.style.transform = `scale3d(${1 - 0.25 * p}, ${1 - 0.25 * p}, 1)`;
 
         const sideP = Math.min(1, Math.max(0, (p - 0.45) / 0.55));
         sideInfo.style.opacity = String(sideP);
-        sideInfo.style.transform = `translateY(-50%) translateX(${14 * (1 - sideP)}px)`;
+        sideInfo.style.transform = `translate3d(${14 * (1 - sideP)}px, -50%, 0)`;
         sideInfo.style.pointerEvents = sideP > 0.5 ? 'auto' : 'none';
       }
 
@@ -4557,6 +5575,19 @@
 
       function selectWelcomeLang(lang) {
         state.lang = lang;
+        saveState();
+        renderAll();
+        const isBn = lang === 'bn';
+        document.getElementById('lblWelcomeGenderTitle').textContent = isBn ? 'লিঙ্গ নির্বাচন করুন' : 'Select Gender';
+        document.getElementById('lblWelcomeGenderDesc').textContent = isBn ? 'আপনার সালাহর অভিজ্ঞতা ব্যক্তিগতকৃত করতে একটি নির্বাচন করুন।' : 'Choose an option to personalize your Salah experience.';
+        document.getElementById('lblWelcomeMale').textContent = isBn ? 'পুরুষ' : 'Male';
+        document.getElementById('lblWelcomeFemale').textContent = isBn ? 'মহিলা' : 'Female';
+        document.getElementById('welcomeStep1').classList.add('hidden');
+        document.getElementById('welcomeStep2').classList.remove('hidden');
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+      }
+      function selectWelcomeGender(gender) {
+        state.gender = gender;
         state.hasSeenWelcomeSetup = true;
         saveState();
         document.getElementById('welcomeSetupModal').classList.add('hidden');
@@ -4566,6 +5597,17 @@
       }
       document.getElementById('welcomeLangEnBtn').addEventListener('click', () => selectWelcomeLang('en'));
       document.getElementById('welcomeLangBnBtn').addEventListener('click', () => selectWelcomeLang('bn'));
+      document.getElementById('welcomeGenderMaleBtn').addEventListener('click', () => selectWelcomeGender('male'));
+      document.getElementById('welcomeGenderFemaleBtn').addEventListener('click', () => selectWelcomeGender('female'));
+
+      (function dismissSplash() {
+        const splash = document.getElementById('appSplashScreen');
+        if (!splash) return;
+        setTimeout(() => {
+          splash.classList.add('splash-hide');
+          setTimeout(() => { splash.style.display = 'none'; }, 380);
+        }, 1250);
+      })();
 
       loadState();
       initAppUpdateUI();
