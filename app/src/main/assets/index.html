@@ -7,8 +7,435 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Salah Reminder and Tracker</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style id="tailwind-offline-css">
+/* Offline Tailwind CSS 3.4 fallback for Salat & Jamaat Reminder */
+*, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e2e8f0; }
+html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+body { margin: 0; line-height: inherit; }
+h1, h2, h3, h4, p, figure, blockquote, dl, dd { margin: 0; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+button, input, select, textarea { font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; color: inherit; margin: 0; padding: 0; }
+button, select { text-transform: none; }
+button, [type='button'], [type='reset'], [type='submit'] { -webkit-appearance: button; background-color: transparent; background-image: none; cursor: pointer; }
+img, svg, video, canvas { display: block; vertical-align: middle; }
+table { text-indent: 0; border-color: inherit; border-collapse: collapse; }
+.hidden { display: none !important; }
+.block { display: block; }
+.inline-flex { display: inline-flex; }
+.flex { display: flex; }
+.grid { display: grid; }
+.flex-1 { flex: 1 1 0%; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.shrink-0 { flex-shrink: 0; }
+.items-start { align-items: flex-start; }
+.items-center { align-items: center; }
+.items-end { align-items: flex-end; }
+.items-baseline { align-items: baseline; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.gap-1 { gap: 0.25rem; }
+.gap-1\.5 { gap: 0.375rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-2\.5 { gap: 0.625rem; }
+.gap-3 { gap: 0.75rem; }
+.space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+.space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+.space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+.space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+.space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+.divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; }
+.divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #f1f5f9; }
+.relative { position: relative; }
+.absolute { position: absolute; }
+.fixed { position: fixed; }
+.inset-0 { inset: 0px; }
+.inset-x-0 { left: 0px; right: 0px; }
+.top-0 { top: 0px; }
+.top-3 { top: 0.75rem; }
+.bottom-0 { bottom: 0px; }
+.bottom-20 { bottom: 5rem; }
+.left-1\/2 { left: 50%; }
+.left-3\.5 { left: 0.875rem; }
+.left-4 { left: 1rem; }
+.right-3\.5 { right: 0.875rem; }
+.-translate-x-1\/2 { transform: translateX(-50%); }
+.-rotate-90 { transform: rotate(-90deg); }
+.z-10 { z-index: 10; }
+.z-30 { z-index: 30; }
+.z-40 { z-index: 40; }
+.z-50 { z-index: 50; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.ml-1 { margin-left: 0.25rem; }
+.mt-0\.5 { margin-top: 0.125rem; }
+.mt-1 { margin-top: 0.25rem; }
+.mt-1\.5 { margin-top: 0.375rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-2\.5 { margin-top: 0.625rem; }
+.mt-3 { margin-top: 0.75rem; }
+.mt-3\.5 { margin-top: 0.875rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-5 { margin-top: 1.25rem; }
+.mt-6 { margin-top: 1.5rem; }
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-1\.5 { margin-bottom: 0.375rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-2\.5 { margin-bottom: 0.625rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.mb-4 { margin-bottom: 1rem; }
+.-mb-px { margin-bottom: -1px; }
+.-mt-px { margin-top: -1px; }
+.p-1 { padding: 0.25rem; }
+.p-2 { padding: 0.5rem; }
+.p-2\.5 { padding: 0.625rem; }
+.p-3 { padding: 0.75rem; }
+.p-3\.5 { padding: 0.875rem; }
+.p-4 { padding: 1rem; }
+.p-5 { padding: 1.25rem; }
+.p-6 { padding: 1.5rem; }
+.px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+.px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+.py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+.pt-0\.5 { padding-top: 0.125rem; }
+.pt-2 { padding-top: 0.5rem; }
+.pt-3 { padding-top: 0.75rem; }
+.pt-4 { padding-top: 1rem; }
+.pb-0 { padding-bottom: 0px; }
+.pb-3 { padding-bottom: 0.75rem; }
+.pb-24 { padding-bottom: 6rem; }
+.pb-px { padding-bottom: 1px; }
+.pr-1 { padding-right: 0.25rem; }
+.pr-2 { padding-right: 0.5rem; }
+.w-3 { width: 0.75rem; }
+.w-3\.5 { width: 0.875rem; }
+.w-4 { width: 1rem; }
+.w-5 { width: 1.25rem; }
+.w-6 { width: 1.5rem; }
+.w-7 { width: 1.75rem; }
+.w-9 { width: 2.25rem; }
+.w-10 { width: 2.5rem; }
+.w-11 { width: 2.75rem; }
+.w-12 { width: 3rem; }
+.w-14 { width: 3.5rem; }
+.w-20 { width: 5rem; }
+.w-36 { width: 9rem; }
+.w-56 { width: 14rem; }
+.w-full { width: 100%; }
+.min-w-0 { min-width: 0px; }
+.max-w-sm { max-width: 24rem; }
+.max-w-md { max-width: 28rem; }
+.max-w-xl { max-width: 36rem; }
+.h-0\.5 { height: 0.125rem; }
+.h-1\.5 { height: 0.375rem; }
+.h-2 { height: 0.5rem; }
+.h-3 { height: 0.75rem; }
+.h-3\.5 { height: 0.875rem; }
+.h-4 { height: 1rem; }
+.h-5 { height: 1.25rem; }
+.h-6 { height: 1.5rem; }
+.h-7 { height: 1.75rem; }
+.h-9 { height: 2.25rem; }
+.h-10 { height: 2.5rem; }
+.h-11 { height: 2.75rem; }
+.h-12 { height: 3rem; }
+.h-16 { height: 4rem; }
+.h-20 { height: 5rem; }
+.h-24 { height: 6rem; }
+.h-40 { height: 10rem; }
+.h-56 { height: 14rem; }
+.h-full { height: 100%; }
+.min-h-screen { min-height: 100vh; }
+.min-h-\[160px\] { min-height: 160px; }
+.max-h-\[85vh\] { max-height: 85vh; }
+.overflow-hidden { overflow: hidden; }
+.overflow-visible { overflow: visible; }
+.overflow-x-auto { overflow-x: auto; }
+.overflow-y-auto { overflow-y: auto; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.whitespace-nowrap { white-space: nowrap; }
+.pointer-events-none { pointer-events: none; }
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-\[9px\] { font-size: 9px; }
+.text-\[10px\] { font-size: 10px; }
+.text-\[11px\] { font-size: 11px; }
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.font-normal { font-weight: 400; }
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.font-extrabold { font-weight: 800; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.uppercase { text-transform: uppercase; }
+.tracking-wider { letter-spacing: 0.05em; }
+.leading-tight { line-height: 1.25; }
+.leading-snug { line-height: 1.375; }
+.leading-relaxed { line-height: 1.625; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-xl { border-radius: 0.75rem; }
+.rounded-2xl { border-radius: 1rem; }
+.rounded-3xl { border-radius: 1.5rem; }
+.rounded-t-3xl { border-top-left-radius: 1.5rem; border-top-right-radius: 1.5rem; }
+.rounded-full { border-radius: 9999px; }
+.border { border-width: 1px; }
+.border-2 { border-width: 2px; }
+.border-t { border-top-width: 1px; }
+.border-b { border-bottom-width: 1px; }
+.border-collapse { border-collapse: collapse; }
+.shadow-sm { box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
+.shadow-lg { box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
+.shadow-2xl { box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
+.drop-shadow-sm { filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.05)); }
+.backdrop-blur-sm { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.opacity-0 { opacity: 0; }
+.opacity-80 { opacity: 0.8; }
+.transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.transition-colors { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.duration-150 { transition-duration: 150ms; }
+.duration-300 { transition-duration: 300ms; }
+.duration-500 { transition-duration: 500ms; }
+.ease-out { transition-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+.accent-emerald-700 { accent-color: #047857; }
+.bg-white { background-color: #ffffff; }
+.bg-slate-50 { background-color: #f8fafc; }
+.bg-slate-100 { background-color: #f1f5f9; }
+.bg-slate-900 { background-color: #0f172a; }
+.bg-slate-900\/55 { background-color: rgb(15 23 42 / 0.55); }
+.bg-slate-900\/60 { background-color: rgb(15 23 42 / 0.6); }
+.bg-slate-900\/65 { background-color: rgb(15 23 42 / 0.65); }
+.bg-black\/20 { background-color: rgb(0 0 0 / 0.2); }
+.bg-black\/25 { background-color: rgb(0 0 0 / 0.25); }
+.bg-black\/35 { background-color: rgb(0 0 0 / 0.35); }
+.bg-emerald-50 { background-color: #ecfdf5; }
+.bg-emerald-50\/90 { background-color: rgb(236 253 245 / 0.9); }
+.bg-emerald-100 { background-color: #d1fae5; }
+.bg-emerald-600 { background-color: #059669; }
+.bg-emerald-700 { background-color: #047857; }
+.bg-amber-50 { background-color: #fffbeb; }
+.bg-amber-100 { background-color: #fef3c7; }
+.bg-amber-200 { background-color: #fde68a; }
+.bg-amber-500 { background-color: #f59e0b; }
+.bg-rose-50 { background-color: #fff1f2; }
+.bg-rose-50\/90 { background-color: rgb(255 241 242 / 0.9); }
+.bg-rose-100 { background-color: #ffe4e6; }
+.bg-rose-600 { background-color: #e11d48; }
+.bg-blue-600 { background-color: #2563eb; }
+.border-white\/10 { border-color: rgb(255 255 255 / 0.1); }
+.border-slate-100 { border-color: #f1f5f9; }
+.border-slate-200 { border-color: #e2e8f0; }
+.border-slate-200\/80 { border-color: rgb(226 232 240 / 0.8); }
+.border-slate-300 { border-color: #cbd5e1; }
+.border-slate-600 { border-color: #475569; }
+.border-stone-300 { border-color: #d6d3d1; }
+.border-zinc-600 { border-color: #52525b; }
+.border-indigo-800 { border-color: #3730a3; }
+.border-emerald-200 { border-color: #a7f3d0; }
+.border-emerald-300 { border-color: #6ee7b7; }
+.border-emerald-600 { border-color: #059669; }
+.border-amber-200 { border-color: #fde68a; }
+.border-amber-300 { border-color: #fcd34d; }
+.border-amber-500 { border-color: #f59e0b; }
+.border-rose-200 { border-color: #fecdd3; }
+.border-rose-200\/80 { border-color: rgb(254 205 211 / 0.8); }
+.text-white { color: #ffffff; }
+.text-white\/70 { color: rgb(255 255 255 / 0.7); }
+.text-white\/80 { color: rgb(255 255 255 / 0.8); }
+.text-white\/85 { color: rgb(255 255 255 / 0.85); }
+.text-white\/95 { color: rgb(255 255 255 / 0.95); }
+.text-slate-400 { color: #94a3b8; }
+.text-slate-500 { color: #64748b; }
+.text-slate-600 { color: #475569; }
+.text-slate-700 { color: #334155; }
+.text-slate-800 { color: #1e293b; }
+.text-slate-900 { color: #0f172a; }
+.text-emerald-600 { color: #059669; }
+.text-emerald-700 { color: #047857; }
+.text-emerald-800 { color: #065f46; }
+.text-emerald-900 { color: #064e3b; }
+.text-amber-200\/90 { color: rgb(253 230 138 / 0.9); }
+.text-amber-200\/95 { color: rgb(253 230 138 / 0.95); }
+.text-amber-300 { color: #fcd34d; }
+.text-amber-600 { color: #d97706; }
+.text-amber-700 { color: #b45309; }
+.text-amber-800 { color: #92400e; }
+.text-amber-900 { color: #78350f; }
+.text-rose-500 { color: #f43f5e; }
+.text-rose-600 { color: #e11d48; }
+.text-rose-700 { color: #be123c; }
+.text-rose-900 { color: #881337; }
+.hover\:bg-slate-50:hover { background-color: #f8fafc; }
+.hover\:bg-slate-100:hover { background-color: #f1f5f9; }
+.hover\:bg-emerald-50:hover { background-color: #ecfdf5; }
+.hover\:bg-emerald-100:hover { background-color: #d1fae5; }
+.hover\:bg-emerald-800:hover { background-color: #065f46; }
+.hover\:bg-amber-100:hover { background-color: #fef3c7; }
+.hover\:bg-blue-700:hover { background-color: #1d4ed8; }
+.hover\:bg-rose-700:hover { background-color: #be123c; }
+.hover\:border-emerald-300:hover { border-color: #6ee7b7; }
+.hover\:border-emerald-600:hover { border-color: #059669; }
+.hover\:text-slate-700:hover { color: #334155; }
+.hover\:text-emerald-700:hover { color: #047857; }
+.hover\:text-emerald-800:hover { color: #065f46; }
+.hover\:text-rose-600:hover { color: #e11d48; }
+.focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+.focus\:ring-2:focus { box-shadow: 0 0 0 2px #059669; }
+.focus\:ring-emerald-600:focus { box-shadow: 0 0 0 2px #059669; }
+@media (min-width: 640px) {
+  .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sm\:items-center { align-items: center; }
+  .sm\:left-8 { left: 2rem; }
+  .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+  .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+}
+
+
+/* Extended offline utilities for Settings, Calendar, Tracker, Toggles & Sheets */
+.-mx-4 { margin-left: -1rem; margin-right: -1rem; }
+.mr-10 { margin-right: 2.5rem; }
+.my-0\.5 { margin-top: 0.125rem; margin-bottom: 0.125rem; }
+.mb-0\.5 { margin-bottom: 0.125rem; }
+.pt-1 { padding-top: 0.25rem; }
+.pt-2\.5 { padding-top: 0.625rem; }
+.pb-0\.5 { padding-bottom: 0.125rem; }
+.pb-1 { padding-bottom: 0.25rem; }
+.pb-2\.5 { padding-bottom: 0.625rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.gap-3\.5 { gap: 0.875rem; }
+.space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+.space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+.space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+.inline-block { display: inline-block; }
+.aspect-square { aspect-ratio: 1 / 1; }
+.w-1\.5 { width: 0.375rem; }
+.h-1\.5 { height: 0.375rem; }
+.w-8 { width: 2rem; }
+.h-8 { height: 2rem; }
+.w-11 { width: 2.75rem; }
+.h-6 { height: 1.5rem; }
+.w-4 { width: 1rem; }
+.h-4 { height: 1rem; }
+.max-w-full { max-width: 100%; }
+.max-w-\[110px\] { max-width: 110px; }
+.max-h-\[86vh\] { max-height: 86vh; }
+.max-h-\[88vh\] { max-height: 88vh; }
+.grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.grid-cols-\[58px_repeat\(5\,1fr\)\] { grid-template-columns: 58px repeat(5, minmax(0, 1fr)); }
+.rounded-t-3xl { border-top-left-radius: 1.5rem; border-top-right-radius: 1.5rem; }
+.rounded-3xl { border-radius: 1.5rem; }
+.rounded-full { border-radius: 9999px; }
+.bg-transparent { background-color: transparent; }
+.bg-amber-400 { background-color: #fbbf24; }
+.bg-blue-50 { background-color: #eff6ff; }
+.bg-blue-100 { background-color: #dbeafe; }
+.bg-blue-500 { background-color: #3b82f6; }
+.bg-emerald-600 { background-color: #059669; }
+.bg-slate-300 { background-color: #cbd5e1; }
+.bg-slate-900\/50 { background-color: rgba(15, 23, 42, 0.5); }
+.bg-slate-950\/65 { background-color: rgba(2, 6, 23, 0.65); }
+.bg-white\/20 { background-color: rgba(255, 255, 255, 0.2); }
+.bg-white\/90 { background-color: rgba(255, 255, 255, 0.9); }
+.text-amber-500 { color: #f59e0b; }
+.text-blue-600 { color: #2563eb; }
+.text-blue-700 { color: #1d4ed8; }
+.text-indigo-600 { color: #4f46e5; }
+.text-teal-600 { color: #0d9488; }
+.text-pink-500 { color: #ec4899; }
+.tracking-widest { letter-spacing: 0.1em; }
+.underline { text-decoration-line: underline; }
+.underline-offset-2 { text-underline-offset: 2px; }
+.decoration-amber-200\/40 { text-decoration-color: rgba(253, 230, 138, 0.4); }
+.select-none { user-select: none; -webkit-user-select: none; }
+.cursor-pointer { cursor: pointer; }
+.cursor-not-allowed { cursor: not-allowed; }
+.cursor-default { cursor: default; }
+.shadow-xs { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+.backdrop-blur-xs { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.transform { transform: translateZ(0); }
+.translate-x-1 { transform: translateX(0.25rem); }
+.translate-x-6 { transform: translateX(1.5rem); }
+.transition-colors { transition-property: color, background-color, border-color; transition-duration: 150ms; }
+.transition-transform { transition-property: transform; transition-duration: 150ms; }
+.active\:opacity-80:active { opacity: 0.8; }
+.active\:scale-90:active { transform: scale(0.9); }
+.active\:scale-95:active { transform: scale(0.95); }
+.active\:scale-\[0\.99\]:active { transform: scale(0.99); }
+.hover\:bg-black\/30:hover { background-color: rgba(0, 0, 0, 0.3); }
+.hover\:bg-black\/35:hover { background-color: rgba(0, 0, 0, 0.35); }
+.hover\:bg-blue-50:hover { background-color: #eff6ff; }
+.hover\:bg-blue-100:hover { background-color: #dbeafe; }
+.hover\:bg-emerald-700:hover { background-color: #047857; }
+.hover\:bg-rose-50:hover { background-color: #fff1f2; }
+.hover\:bg-slate-100\/60:hover { background-color: rgba(241, 245, 249, 0.6); }
+.hover\:bg-slate-200:hover { background-color: #e2e8f0; }
+.hover\:bg-slate-200\/70:hover { background-color: rgba(226, 232, 240, 0.7); }
+.hover\:border-blue-600:hover { border-color: #2563eb; }
+.hover\:border-rose-500:hover { border-color: #f43f5e; }
+.hover\:text-slate-900:hover { color: #0f172a; }
+@media (min-width: 640px) {
+  .sm\:p-4 { padding: 1rem; }
+  .sm\:rounded-3xl { border-radius: 1.5rem; }
+  .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+}
+
+  </style>
+  <script id="lucide-offline-js">
+(function(){
+  if (window.lucide && typeof window.lucide.createIcons === 'function') return;
+  var ICONS = {"alert-triangle":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","arrow-left":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","arrow-right":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","ban":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m4.9 4.9 14.2 14.2\"/>","bar-chart-3":"<path d=\"M3 3v18h18\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","bell":"<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>","bell-off":"<path d=\"M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5\"/><path d=\"M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/><path d=\"m2 2 20 20\"/>","bell-ring":"<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/><path d=\"M4 2C2.8 3.7 2 5.7 2 8\"/><path d=\"M22 8c0-2.3-.8-4.3-2-6\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","check-circle-2":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/>","clock-3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16.5 12\"/>","cloud-sun":"<path d=\"M12 2v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"M20 12h2\"/><path d=\"m19.07 4.93-1.41 1.41\"/><path d=\"M15.947 12.65a4 4 0 0 0-5.925-4.128\"/><path d=\"M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z\"/>","compass":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><polygon points=\"16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76\"/>","flask-conical":"<path d=\"M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2\"/><path d=\"M8.5 2h7\"/><path d=\"M7 16h10\"/>","heart-crack":"<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/><path d=\"m12 13-1-1 2-2-3-3 2-2\"/>","history":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","home":"<path d=\"m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/>","languages":"<path d=\"m5 8 6 6\"/><path d=\"m4 14 6-6 2-3\"/><path d=\"M2 5h12\"/><path d=\"M7 2h1\"/><path d=\"m22 22-5-10-5 10\"/><path d=\"M14 18h6\"/>","locate-fixed":"<line x1=\"2\" x2=\"5\" y1=\"12\" y2=\"12\"/><line x1=\"19\" x2=\"22\" y1=\"12\" y2=\"12\"/><line x1=\"12\" x2=\"12\" y1=\"2\" y2=\"5\"/><line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\"/><circle cx=\"12\" cy=\"12\" r=\"7\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","map-pin":"<path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","message-circle-question":"<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","minus":"<path d=\"M5 12h14\"/>","moon":"<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>","navigation":"<polygon points=\"3 11 22 2 13 21 11 13 3 11\"/>","settings":"<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","shield-check":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","sliders-horizontal":"<line x1=\"21\" x2=\"14\" y1=\"4\" y2=\"4\"/><line x1=\"10\" x2=\"3\" y1=\"4\" y2=\"4\"/><line x1=\"21\" x2=\"12\" y1=\"12\" y2=\"12\"/><line x1=\"8\" x2=\"3\" y1=\"12\" y2=\"12\"/><line x1=\"21\" x2=\"16\" y1=\"20\" y2=\"20\"/><line x1=\"12\" x2=\"3\" y1=\"20\" y2=\"20\"/><line x1=\"14\" x2=\"14\" y1=\"2\" y2=\"6\"/><line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\"/><line x1=\"16\" x2=\"16\" y1=\"18\" y2=\"22\"/>","sparkles":"<path d=\"m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z\"/><path d=\"M5 3v4\"/><path d=\"M19 17v4\"/><path d=\"M3 5h4\"/><path d=\"M17 19h4\"/>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","sunrise":"<path d=\"M12 2v8\"/><path d=\"m4.93 10.93 1.41 1.41\"/><path d=\"M2 18h2\"/><path d=\"M20 18h2\"/><path d=\"m19.07 10.93-1.41 1.41\"/><path d=\"M22 22H2\"/><path d=\"m8 6 4-4 4 4\"/><path d=\"M16 18a4 4 0 0 0-8 0\"/>","sunset":"<path d=\"M12 10V2\"/><path d=\"m4.93 10.93 1.41 1.41\"/><path d=\"M2 18h2\"/><path d=\"M20 18h2\"/><path d=\"m19.07 10.93-1.41 1.41\"/><path d=\"M22 22H2\"/><path d=\"m16 6-4 4-4-4\"/><path d=\"M16 18a4 4 0 0 0-8 0\"/>","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>","volume-2":"<polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"/><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","calendar-days":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" ry=\"2\"/><line x1=\"16\" x2=\"16\" y1=\"2\" y2=\"6\"/><line x1=\"8\" x2=\"8\" y1=\"2\" y2=\"6\"/><line x1=\"3\" x2=\"21\" y1=\"10\" y2=\"10\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","chevron-left":"<path d=\"m15 18-6-6 6-6\"/>","chevron-right":"<path d=\"m9 18 6-6-6-6\"/>","heart-handshake":"<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/><path d=\"M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66\"/>","image":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/>","megaphone":"<path d=\"m3 11 18-5v12L3 14v-3z\"/><path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\"/>","moon-star":"<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/><path d=\"M19 3v4\"/><path d=\"M21 5h-4\"/>","paintbrush":"<path d=\"m14.622 17.897-10.68-2.913\"/><path d=\"M18.376 2.622a1 1 0 1 1 3.002 3.002L17.36 9.643a.5.5 0 0 0 0 .707l.944.944a2.41 2.41 0 0 1 0 3.408l-.944.944a.5.5 0 0 1-.707 0L8.354 7.348a.5.5 0 0 1 0-.707l.944-.944a2.41 2.41 0 0 1 3.408 0l.944.944a.5.5 0 0 0 .707 0z\"/><path d=\"M9 8c-1.804 2.71-3.97 3.46-6.583 3.948a.507.507 0 0 0-.302.819l7.32 8.883a1 1 0 0 0 1.185.204C12.735 20.405 16 16.792 16 15\"/>","palette":"<circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><path d=\"M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z\"/>","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","type":"<polyline points=\"4 7 4 4 20 4 20 7\"/><line x1=\"9\" x2=\"15\" y1=\"20\" y2=\"20\"/><line x1=\"12\" x2=\"12\" y1=\"4\" y2=\"20\"/>","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>","layout-grid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>"};
+  window.lucide = {
+    createIcons: function() {
+      var nodes = document.querySelectorAll('[data-lucide]');
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        var name = el.getAttribute('data-lucide');
+        var inner = ICONS[name];
+        if (!inner) continue;
+        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        if (el.id) svg.id = el.id;
+        var cls = el.getAttribute('class');
+        if (cls) svg.setAttribute('class', cls);
+        svg.setAttribute('data-lucide', name);
+        svg.innerHTML = inner;
+        if (el.parentNode) el.parentNode.replaceChild(svg, el);
+      }
+    }
+  };
+})();
+
+
+  </script>
   <style>
     body {
       font-family: 'Inter', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -1183,6 +1610,20 @@
           <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
         </button>
 
+        <!-- Home Screen Widgets -->
+        <button id="setRowWidgetsBtn" type="button" class="w-full bg-white rounded-2xl px-4 py-3.5 border border-slate-200/80 shadow-sm flex items-center justify-between gap-3 text-left transition active:scale-[0.99]">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <span class="w-9 h-9 rounded-xl bg-slate-100 text-emerald-700 flex items-center justify-center shrink-0">
+              <i data-lucide="layout-grid" class="w-5 h-5"></i>
+            </span>
+            <div class="min-w-0">
+              <span id="lblSetRowWidgets" class="text-sm font-semibold text-slate-900 block truncate">Home Screen Widgets</span>
+              <span id="lblSetRowWidgetsSub" class="text-[11px] text-slate-500 block truncate">Salah wheel &amp; daily tracker widgets</span>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+        </button>
+
         <!-- Languages -->
         <button id="setRowLangBtn" type="button" class="w-full bg-white rounded-2xl px-4 py-3.5 border border-slate-200/80 shadow-sm flex items-center justify-between gap-3 text-left transition active:scale-[0.99]">
           <div class="flex items-center gap-3.5 min-w-0">
@@ -1580,7 +2021,65 @@
 
   <!-- Settings Sub-Sheet: Appearance (Text Size, Themes, Wallpaper) -->
     <!-- Settings Sheet: Notifications & Alarms -->
-    <!-- Settings Sheet: Gender -->
+      <!-- Settings Sheet: Home Screen Widgets -->
+  <div id="settingsWidgetsSheet" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
+    <div class="sheet-slide-up bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-slate-200 max-h-[86vh] overflow-y-auto space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="settings-sheet-eyebrow text-[10px] font-bold tracking-widest uppercase text-amber-500">SETTINGS</p>
+          <h3 id="lblSheetWidgetsTitle" class="text-xl font-extrabold text-slate-900 mt-0.5">Home Screen Widgets</h3>
+          <p id="lblSheetWidgetsSub" class="text-xs text-slate-500 mt-0.5">Add a Salah wheel or daily tracker to your phone's home screen.</p>
+        </div>
+        <button type="button" data-close-sheet="settingsWidgetsSheet" class="p-2 rounded-xl bg-slate-100 text-slate-600 hover:text-slate-900 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Salah Time Wheel Widget Card -->
+      <div class="rounded-2xl border border-slate-200 p-4 space-y-3 bg-slate-50">
+        <div class="rounded-2xl p-4 flex items-center gap-4 text-white" style="background: #0f172a;">
+          <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 80 80">
+              <circle cx="40" cy="40" r="34" fill="none" stroke="#1e293b" stroke-width="6"/>
+              <circle cx="40" cy="40" r="34" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="72"/>
+            </svg>
+            <span class="absolute text-[9px] font-bold text-amber-300">WAQT</span>
+          </div>
+          <div class="min-w-0">
+            <div id="lblWidgetWheelTitle" class="text-sm font-extrabold text-white">Salah Time Wheel</div>
+            <div id="lblWidgetWheelDesc" class="text-[11px] text-slate-300 mt-0.5">Live Waqt ring countdown &amp; next Jamaat time.</div>
+          </div>
+        </div>
+        <button id="addWheelWidgetBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5">
+          <i data-lucide="layout-grid" class="w-4 h-4"></i>
+          <span id="lblAddWheelWidget">Add Wheel Widget</span>
+        </button>
+      </div>
+
+      <!-- Today's Salah Tracker Widget Card -->
+      <div class="rounded-2xl border border-slate-200 p-4 space-y-3 bg-slate-50">
+        <div class="rounded-2xl p-4 text-white space-y-2.5" style="background: #0f172a;">
+          <div class="flex items-center justify-between">
+            <span id="lblWidgetTrackerTitle" class="text-sm font-extrabold text-white">Today's 5 Waqt Tracker</span>
+            <span class="text-xs font-bold text-emerald-400">3 / 5</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="w-7 h-7 rounded-full bg-emerald-600 text-[10px] font-bold flex items-center justify-center">F</span>
+            <span class="w-7 h-7 rounded-full bg-emerald-600 text-[10px] font-bold flex items-center justify-center">D</span>
+            <span class="w-7 h-7 rounded-full bg-emerald-600 text-[10px] font-bold flex items-center justify-center">A</span>
+            <span class="w-7 h-7 rounded-full border border-slate-500 text-[10px] font-bold flex items-center justify-center text-slate-300">M</span>
+            <span class="w-7 h-7 rounded-full border border-slate-500 text-[10px] font-bold flex items-center justify-center text-slate-300">I</span>
+          </div>
+        </div>
+        <button id="addTrackerWidgetBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5">
+          <i data-lucide="layout-grid" class="w-4 h-4"></i>
+          <span id="lblAddTrackerWidget">Add Tracker Widget</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Sheet: Gender -->
   <div id="settingsGenderSheet" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
     <div class="sheet-slide-up bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-slate-200 max-h-[86vh] overflow-y-auto space-y-4">
       <div class="flex items-start justify-between gap-3">
@@ -2332,7 +2831,7 @@
         appTheme: 'white',
         wallpaper: 'kaaba',
         location: '',
-        autoLocation: false,
+        autoLocation: true,
         preJamatEnabled: true,
         preJamatStartMins: 15,
         perWaqtPreJamat: {
@@ -2490,6 +2989,7 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {}
         syncNativeAlarms();
+        if (typeof syncAndroidWidgets === 'function') syncAndroidWidgets();
       }
 
       function getDateKey(d = new Date()) {
@@ -3513,24 +4013,54 @@
         return state.prayers[4];
       }
 
-      function updateHeroTheme(waqtId) {
+      function updateHeroTheme(waqtId, nowMins) {
         const hero = document.getElementById('heroHeader');
         const stars = document.getElementById('heroStars');
         const moon = document.getElementById('heroMoonSvg');
         const sun = document.getElementById('heroSunSvg');
+        if (!hero || !stars || !moon || !sun) return;
 
-        const themes = {
-          fajr:    { bg: 'linear-gradient(180deg, #1e293b 0%, #4c3b6b 55%, #b46958 100%)', stars: true,  celestial: 'moon' },
-          dhuhr:   { bg: 'linear-gradient(180deg, #0284c7 0%, #0ea5e9 55%, #7dd3fc 100%)', stars: false, celestial: 'sun'  },
-          asr:     { bg: 'linear-gradient(180deg, #0369a1 0%, #0ea5e9 45%, #d97706 100%)', stars: false, celestial: 'sun'  },
-          maghrib: { bg: 'linear-gradient(180deg, #1e1b4b 0%, #6d28d9 45%, #ea580c 100%)', stars: true,  celestial: 'moon' },
-          isha:    { bg: 'linear-gradient(180deg, #272f41 0%, #333c4f 100%)',              stars: true,  celestial: 'moon' }
-        };
-        const cfg = themes[waqtId] || themes.isha;
-        hero.style.background = cfg.bg;
-        stars.classList.toggle('hidden', !cfg.stars);
-        moon.classList.toggle('hidden', cfg.celestial !== 'moon');
-        sun.classList.toggle('hidden', cfg.celestial !== 'sun');
+        const curMins = Number.isFinite(nowMins) ? nowMins : (new Date().getHours() * 60 + new Date().getMinutes());
+        const sunriseM = parseTimeToMinutes(state.sunriseTime || '06:38');
+        const sunsetM = parseTimeToMinutes(state.sunsetTime || '17:13');
+        const isDaytime = curMins >= sunriseM && curMins < sunsetM;
+
+        let bg = 'linear-gradient(180deg, #272f41 0%, #333c4f 100%)';
+        if (isDaytime) {
+          if (waqtId === 'fajr') {
+            bg = 'linear-gradient(180deg, #0369a1 0%, #38bdf8 55%, #fde68a 100%)';
+          } else if (waqtId === 'dhuhr') {
+            bg = 'linear-gradient(180deg, #0284c7 0%, #0ea5e9 55%, #7dd3fc 100%)';
+          } else if (waqtId === 'asr') {
+            bg = 'linear-gradient(180deg, #0369a1 0%, #0ea5e9 45%, #d97706 100%)';
+          } else {
+            bg = 'linear-gradient(180deg, #1d4ed8 0%, #f59e0b 65%, #ea580c 100%)';
+          }
+        } else {
+          if (waqtId === 'fajr') {
+            bg = 'linear-gradient(180deg, #1e293b 0%, #4c3b6b 55%, #b46958 100%)';
+          } else if (waqtId === 'maghrib') {
+            bg = 'linear-gradient(180deg, #1e1b4b 0%, #6d28d9 45%, #ea580c 100%)';
+          } else {
+            bg = 'linear-gradient(180deg, #272f41 0%, #333c4f 100%)';
+          }
+        }
+
+        hero.style.background = bg;
+        stars.classList.toggle('hidden', isDaytime);
+        moon.classList.toggle('hidden', isDaytime);
+        sun.classList.toggle('hidden', !isDaytime);
+
+        const orb = document.getElementById('heroCelestial');
+        if (orb) {
+          const progress = isDaytime
+            ? Math.max(0, Math.min(1, (curMins - sunriseM) / Math.max(1, sunsetM - sunriseM)))
+            : Math.max(0, Math.min(1, ((curMins >= sunsetM ? curMins - sunsetM : curMins + (1440 - sunsetM)) / Math.max(1, 1440 - (sunsetM - sunriseM)))));
+          const xPct = 8 + progress * 68;
+          const yPx = Math.round(18 - Math.sin(progress * Math.PI) * 18);
+          orb.style.left = `${xPct.toFixed(1)}%`;
+          orb.style.top = `${yPx}px`;
+        }
       }
 
       const HIJRI_MONTHS_EN = [
@@ -3571,7 +4101,7 @@
 
         const tr = t();
         const currentWaqt = getCurrentWaqt(nowMins);
-        updateHeroTheme(currentWaqt.id);
+        updateHeroTheme(currentWaqt.id, nowMins);
 
         // Build full daily wheel segments (Fajr -> Forbidden Sunrise -> Ishraq -> Chasht -> Zawal Forbidden -> Dhuhr -> Asr -> Forbidden Sunset -> Maghrib -> Isha)
         const fajrSec = parseTimeToMinutes(state.prayers[0].salatTime) * 60;
@@ -3853,6 +4383,15 @@
           ['lblSetRowAppearanceSub', isBnSet ? 'লেখার আকার, থিম ও ওয়ালপেপার' : 'Text size, themes & wallpaper'],
           ['setRowLangBadge', isBnSet ? 'বাংলা' : 'English'],
           ['lblSetGender', isBnSet ? 'লিঙ্গ' : 'Gender'],
+          ['lblSetRowWidgets', isBnSet ? 'হোম স্ক্রিন উইজেট' : 'Home Screen Widgets'],
+          ['lblSetRowWidgetsSub', isBnSet ? 'সালাহ হুইল ও দৈনিক ট্র্যাকার উইজেট' : 'Salah wheel & daily tracker widgets'],
+          ['lblSheetWidgetsTitle', isBnSet ? 'হোম স্ক্রিন উইজেট' : 'Home Screen Widgets'],
+          ['lblSheetWidgetsSub', isBnSet ? 'হোম স্ক্রিনে সালাহ হুইল বা ট্র্যাকার উইজেট যোগ করুন।' : "Add a Salah wheel or daily tracker to your phone's home screen."],
+          ['lblWidgetWheelTitle', isBnSet ? 'সালাহ টাইম হুইল' : 'Salah Time Wheel'],
+          ['lblWidgetWheelDesc', isBnSet ? 'চলতি ওয়াক্তের কাউন্টডাউন ও পরবর্তী জামাত।' : 'Live Waqt ring countdown & next Jamaat time.'],
+          ['lblAddWheelWidget', isBnSet ? 'হুইল উইজেট যোগ করুন' : 'Add Wheel Widget'],
+          ['lblWidgetTrackerTitle', isBnSet ? 'আজকের ৫ ওয়াক্ত ট্র্যাকার' : "Today's 5 Waqt Tracker"],
+          ['lblAddTrackerWidget', isBnSet ? 'ট্র্যাকার উইজেট যোগ করুন' : 'Add Tracker Widget'],
           ['setRowGenderBadge', (state.gender === 'female') ? (isBnSet ? 'মহিলা' : 'Female') : (isBnSet ? 'পুরুষ' : 'Male')],
           ['lblSheetGenderTitle', isBnSet ? 'লিঙ্গ' : 'Gender'],
           ['lblSheetNotifTitle', isBnSet ? 'নোটিফিকেশন ও অ্যালার্ম' : 'Notifications & Alarms'],
@@ -3860,7 +4399,7 @@
           ['lblSheetGenderSub', isBnSet ? 'আপনার পছন্দ অনুযায়ী নির্বাচন করুন।' : 'Select your gender preference.'],
           ['lblGenderMale', isBnSet ? 'পুরুষ' : 'Male'],
           ['lblGenderFemale', isBnSet ? 'মহিলা' : 'Female'],
-          ['setRowLocBadge', state.locationName || (isBnSet ? 'রংপুর' : 'Rangpur')],
+          ['setRowLocBadge', (state.location && state.location.trim()) ? state.location.trim() : (isBnSet ? 'রংপুর' : 'Rangpur')],
           ['lblSheetAppearanceTitle', isBnSet ? 'অ্যাপিয়ারেন্স' : 'Appearance'],
           ['lblSheetAppearanceSub', isBnSet ? 'লেখার আকার, অ্যাপ থিম ও হোম ওয়ালপেপার পরিবর্তন করুন।' : 'Customize text size, app theme, and home wallpaper.'],
           ['lblSheetLangTitle', isBnSet ? 'ভাষা' : 'Languages'],
@@ -4273,11 +4812,12 @@
 
       document.getElementById('setRowLangBtn').addEventListener('click', () => openSettingsSheet('settingsLanguagesSheet'));
       document.getElementById('setRowGenderBtn').addEventListener('click', () => openSettingsSheet('settingsGenderSheet'));
+      document.getElementById('setRowWidgetsBtn').addEventListener('click', () => openSettingsSheet('settingsWidgetsSheet'));
       document.getElementById('setRowLocationBtn').addEventListener('click', () => openSettingsSheet('settingsLocationSheet'));
       document.querySelectorAll('[data-close-sheet]').forEach(btn => {
         btn.addEventListener('click', () => closeSettingsSheet(btn.getAttribute('data-close-sheet')));
       });
-      ['settingsNotifSheet', 'settingsAppearanceSheet', 'settingsLanguagesSheet', 'settingsGenderSheet', 'settingsLocationSheet'].forEach(id => {
+      ['settingsNotifSheet', 'settingsAppearanceSheet', 'settingsWidgetsSheet', 'settingsLanguagesSheet', 'settingsGenderSheet', 'settingsLocationSheet'].forEach(id => {
         const backdrop = document.getElementById(id);
         if (backdrop) {
           backdrop.addEventListener('click', (e) => {
@@ -4296,6 +4836,43 @@
         state.lang = 'bn';
         saveState();
         renderAll();
+      });
+
+      
+      function syncAndroidWidgets() {
+        try {
+          if (window.AndroidAlarmBridge && typeof window.AndroidAlarmBridge.syncWidgetData === 'function') {
+            const todayKey = getDateKey();
+            const wheelPayload = JSON.stringify({
+              prayers: state.prayers.map(p => ({ id: p.id, name: prayerName(p), salatTime: p.salatTime, jamatTime: p.jamatTime }))
+            });
+            const trackerPayload = JSON.stringify(state.logs[todayKey] || {});
+            window.AndroidAlarmBridge.syncWidgetData(wheelPayload, trackerPayload);
+          }
+        } catch (e) {}
+      }
+
+      function requestPinWidget(type) {
+        const isBn = state.lang === 'bn';
+        if (window.AndroidAlarmBridge && typeof window.AndroidAlarmBridge.pinWidget === 'function') {
+          const ok = window.AndroidAlarmBridge.pinWidget(type);
+          if (ok) {
+            showToast(isBn ? 'হোম স্ক্রিন উইজেট যোগ করতে নিশ্চিত করুন' : 'Confirm to add widget to your home screen');
+          } else {
+            showToast(isBn ? 'হোম স্ক্রিন চেপে ধরে Widgets থেকে যোগ করুন' : 'Long-press your home screen and add from Widgets');
+          }
+        } else {
+          showToast(isBn ? 'অ্যান্ড্রয়েড অ্যাপে ইনস্টল করার পর উইজেট যোগ করা যাবে' : 'Home screen widgets can be pinned from the installed Android app');
+        }
+      }
+
+      document.getElementById('addWheelWidgetBtn').addEventListener('click', () => {
+        syncAndroidWidgets();
+        requestPinWidget('wheel');
+      });
+      document.getElementById('addTrackerWidgetBtn').addEventListener('click', () => {
+        syncAndroidWidgets();
+        requestPinWidget('tracker');
       });
 
       document.getElementById('genderMaleBtn').addEventListener('click', () => {
@@ -4366,6 +4943,7 @@
               // Fallback to coordinates if offline
             }
             state.location = cityName;
+            userCoords = { lat: latitude, lon: longitude, label: cityName };
             try {
               const tResp = await fetch(`https://api.aladhan.com/v1/timings?latitude=${latitude}&longitude=${longitude}&method=1&school=1`);
               if (tResp.ok) {
@@ -4972,18 +5550,21 @@
 
       async function geocodeArea(query) {
         try {
+          const langParam = state.lang === 'bn' ? 'bn,en' : 'en';
           const resp = await fetchWithTimeout(
-            `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(query)}`,
+            `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=1&accept-language=${encodeURIComponent(langParam)}&q=${encodeURIComponent(query)}`,
             {},
-            6500
+            7000
           );
           if (!resp.ok) return null;
           const arr = await resp.json();
           if (Array.isArray(arr) && arr.length > 0) {
+            const addr = arr[0].address || {};
+            const label = addr.city || addr.town || addr.village || addr.state_district || query;
             return {
               lat: parseFloat(arr[0].lat),
               lon: parseFloat(arr[0].lon),
-              label: query
+              label
             };
           }
         } catch (e) {}
@@ -5012,6 +5593,22 @@
         });
       }
 
+      function dedupeMasjids(rawList) {
+        const result = [];
+        for (const item of rawList) {
+          if (!item || !item.lat || !item.lon) continue;
+          const norm = item.name.toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]+/g, '');
+          const isDup = result.some(existing => {
+            const distKm = haversineKm(existing.lat, existing.lon, item.lat, item.lon);
+            if (distKm < 0.045) return true; // Same physical building (<45m)
+            const exNorm = existing.name.toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]+/g, '');
+            return norm.length > 4 && norm === exNorm && distKm < 0.15;
+          });
+          if (!isDup) result.push(item);
+        }
+        return result;
+      }
+
       async function fetchNearbyMasjids(lat, lon, areaLabel) {
         const seq = ++masjidFetchSeq;
         const tr = t();
@@ -5020,36 +5617,32 @@
         statusEl.textContent = tr.masjidSearching;
         listEl.innerHTML = '<div class="py-8 text-center text-xs text-slate-400">...</div>';
 
-        const q = `[out:json][timeout:8];(nwr["amenity"="place_of_worship"]["religion"="muslim"](around:4000,${lat},${lon});nwr["building"="mosque"](around:4000,${lat},${lon}););out center 30;`;
+        const q = `[out:json][timeout:10];(nwr["amenity"="place_of_worship"]["religion"~"muslim|islam",i](around:3500,${lat},${lon});nwr["amenity"="mosque"](around:3500,${lat},${lon});nwr["building"="mosque"](around:3500,${lat},${lon});nwr["name"~"masjid|mosque|মসজিদ|জামে",i](around:3500,${lat},${lon}););out center 100;`;
         const overpassMirrors = [
           'https://overpass-api.de/api/interpreter',
           'https://overpass.kumi.systems/api/interpreter',
           'https://maps.mail.ru/osm/tools/overpass/api/interpreter'
         ];
 
-        // Race all Overpass mirrors in parallel so the fastest mirror responds in ~1-2s
+        // Race all Overpass mirrors in parallel for fast, high-coverage results
         let items = await raceFirstValid(overpassMirrors.map(async (base) => {
           try {
-            const resp = await fetchWithTimeout(`${base}?data=${encodeURIComponent(q)}`, {}, 8000);
+            const resp = await fetchWithTimeout(`${base}?data=${encodeURIComponent(q)}`, {}, 9500);
             if (!resp.ok) return null;
             const data = await resp.json();
-            if (!Array.isArray(data.elements)) return null;
-            const seen = new Set();
-            return data.elements.map(el => {
+            if (!Array.isArray(data.elements) || data.elements.length === 0) return null;
+            const mapped = data.elements.map(el => {
               const mLat = el.lat || (el.center && el.center.lat);
               const mLon = el.lon || (el.center && el.center.lon);
               const tags = el.tags || {};
-              const name = (state.lang === 'bn' && tags['name:bn']) ? tags['name:bn'] : (tags.name || tags['name:en'] || 'Masjid');
-              const addr = [tags['addr:street'], tags['addr:suburb'], tags['addr:city']].filter(Boolean).join(', ');
+              const name = (state.lang === 'bn' && tags['name:bn'])
+                ? tags['name:bn']
+                : (tags.name || tags['name:en'] || tags['name:bn'] || 'Masjid');
+              const addr = [tags['addr:street'], tags['addr:neighbourhood'], tags['addr:suburb'], tags['addr:city']].filter(Boolean).join(', ');
               const km = (mLat && mLon) ? haversineKm(lat, lon, mLat, mLon) : 999;
               return { name, addr, lat: mLat, lon: mLon, km };
-            }).filter(x => {
-              if (!x.lat || !x.lon) return false;
-              const key = `${x.name.toLowerCase()}_${x.lat.toFixed(4)}_${x.lon.toFixed(4)}`;
-              if (seen.has(key)) return false;
-              seen.add(key);
-              return true;
-            }).sort((a, b) => a.km - b.km).slice(0, 15);
+            }).sort((a, b) => a.km - b.km);
+            return dedupeMasjids(mapped).slice(0, 20);
           } catch (e) {
             return null;
           }
@@ -5057,18 +5650,18 @@
 
         if (seq !== masjidFetchSeq) return;
 
-        // Secondary fallback via Nominatim ("masjid" + "mosque") if Overpass mirrors fail or return empty
-        if (!items || items.length === 0) {
+        // Secondary fallback via Nominatim ("masjid" + "mosque" + "মসজিদ") merged & sorted by distance
+        if (!items || items.length < 3) {
           const delta = 0.045;
           const viewbox = `${lon - delta},${lat + delta},${lon + delta},${lat - delta}`;
-          const nomQueries = ['masjid', 'mosque'];
-          const nomRes = await raceFirstValid(nomQueries.map(async (term) => {
+          const nomQueries = ['masjid', 'mosque', 'মসজিদ'];
+          const nomArrays = await Promise.all(nomQueries.map(async (term) => {
             try {
-              const nomUrl = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${term}&bounded=1&viewbox=${viewbox}&limit=15`;
+              const nomUrl = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(term)}&bounded=1&viewbox=${viewbox}&limit=15`;
               const resp = await fetchWithTimeout(nomUrl, {}, 7000);
-              if (!resp.ok) return null;
+              if (!resp.ok) return [];
               const arr = await resp.json();
-              if (!Array.isArray(arr) || arr.length === 0) return null;
+              if (!Array.isArray(arr)) return [];
               return arr.map(el => {
                 const mLat = parseFloat(el.lat);
                 const mLon = parseFloat(el.lon);
@@ -5076,13 +5669,14 @@
                 const addr = el.display_name ? el.display_name.split(',').slice(1, 3).join(',').trim() : '';
                 const km = (!Number.isNaN(mLat) && !Number.isNaN(mLon)) ? haversineKm(lat, lon, mLat, mLon) : 999;
                 return { name, addr, lat: mLat, lon: mLon, km };
-              }).filter(x => !Number.isNaN(x.lat) && !Number.isNaN(x.lon)).sort((a, b) => a.km - b.km).slice(0, 15);
+              }).filter(x => !Number.isNaN(x.lat) && !Number.isNaN(x.lon));
             } catch (e) {
-              return null;
+              return [];
             }
           }));
           if (seq !== masjidFetchSeq) return;
-          if (nomRes && nomRes.length > 0) items = nomRes;
+          const combined = (items || []).concat(...nomArrays).sort((a, b) => a.km - b.km);
+          if (combined.length > 0) items = dedupeMasjids(combined).slice(0, 20);
         }
 
         const fallbackMapsUrl = `https://www.google.com/maps/search/masjid/@${lat},${lon},15z`;
@@ -5621,7 +6215,10 @@
         document.getElementById('welcomeSetupModal').classList.remove('hidden');
         lucide.createIcons();
       }
-      if (state.autoLocation) {
+      window.onAndroidLocationPermissionGranted = function() {
+        detectRealTimeLocation(true);
+      };
+      if (state.autoLocation || !state.location) {
         detectRealTimeLocation(true);
       }
       setInterval(tickEngine, 1000);

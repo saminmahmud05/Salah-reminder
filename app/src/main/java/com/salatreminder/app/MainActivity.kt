@@ -3,7 +3,11 @@ package com.salatreminder.app
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.AlarmManager
+import android.location.LocationManager
+import android.app.AlertDialog
 import android.app.NotificationManager
+import android.content.ComponentName
+import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -38,6 +42,7 @@ class MainActivity : AppCompatActivity() {
         enableHighRefreshRate()
 
         requestAppPermissions()
+        checkAndPromptGpsSettings()
         initWebView()
         UpdateManager.checkForUpdates(this, true) { resultJson ->
             pendingUpdateResultJson = resultJson
@@ -178,11 +183,83 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun checkAndPromptGpsSettings() {
+        try {
+            val lm = getSystemService(Context.LOCATION_SERVICE) as? LocationManager ?: return
+            val gpsOn = lm.isProviderEnabled(LocationManager.GPS_PROVIDER)
+            val netOn = lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER)
+            if (!gpsOn && !netOn) {
+                AlertDialog.Builder(this)
+                    .setTitle("Enable GPS Location")
+                    .setMessage("Turn on GPS so Salah Reminder can automatically detect your location and prayer times.")
+                    .setPositiveButton("Open Settings") { _, _ ->
+                        try {
+                            startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
+                        } catch (_: Exception) {}
+                    }
+                    .setNegativeButton("Later", null)
+                    .show()
+            }
+        } catch (_: Exception) {}
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == 101) {
+            val hasLoc = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
+                ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+            if (hasLoc) {
+                webView?.evaluateJavascript(
+                    "window.onAndroidLocationPermissionGranted && window.onAndroidLocationPermissionGranted();",
+                    null
+                )
+            }
+        }
+    }
+
+
     inner class AlarmBridge {
         @JavascriptInterface
         fun syncSchedule(json: String) {
             AlarmScheduler.saveAndScheduleAll(this@MainActivity, json)
         }
+
+        @JavascriptInterface
+        fun syncWidgetData(wheelJson: String, trackerJson: String) {
+            val prefs = getSharedPreferences("salat_widget_prefs", Context.MODE_PRIVATE)
+            prefs.edit()
+                .putString("wheel_json", wheelJson)
+                .putString("tracker_json", trackerJson)
+                .apply()
+            SalahWheelWidgetProvider.refreshAll(this@MainActivity)
+            SalahTrackerWidgetProvider.refreshAll(this@MainActivity)
+        }
+
+        @JavascriptInterface
+        fun pinWidget(widgetType: String): Boolean {
+            return try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    val mgr = getSystemService(AppWidgetManager::class.java)
+                    if (mgr != null && mgr.isRequestPinAppWidgetSupported) {
+                        val cls = if (widgetType == "wheel") {
+                            SalahWheelWidgetProvider::class.java
+                        } else {
+                            SalahTrackerWidgetProvider::class.java
+                        }
+                        mgr.requestPinAppWidget(ComponentName(this@MainActivity, cls), null, null)
+                        return true
+                    }
+                }
+                false
+            } catch (_: Exception) {
+                false
+            }
+        }
+
 
         @JavascriptInterface
         fun testPreJamatAlarm(
